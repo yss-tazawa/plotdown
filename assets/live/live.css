@@ -10,6 +10,8 @@
   --pdl-code: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 .pdl *, .pdl *::before, .pdl *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* JavaScript が無効のときと図のデータが無いときに表示する写真 1 の画像（live.js が起動すると置き換える） */
+.stage .pdl > img { display: block; width: 100%; height: auto; margin: 0; }
 .pdl-canvas {
   position: absolute; left: 0; top: 0; width: 1804px; height: 1122px;
   transform-origin: 0 0; transform: scale(var(--pdl-s));

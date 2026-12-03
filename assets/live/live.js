@@ -117,9 +117,8 @@
     if (!FIG) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     root.setAttribute("role", "img");
-    if (!root.hasAttribute("aria-label")) {
-      root.setAttribute("aria-label", "A Plotdown window showing a design document with a sequence diagram, and in front of it a smaller window with the PlantUML code of the diagram");
-    }
+    const alt = root.getAttribute("aria-label") || root.querySelector("img")?.getAttribute("alt");
+    root.setAttribute("aria-label", alt || "A Plotdown window showing a design document with a sequence diagram, and in front of it a smaller window with the PlantUML code of the diagram");
     root.innerHTML = `<div class="pdl-canvas" aria-hidden="true">${mainHtml()}${popHtml()}</div>`;
     const q = (name) => root.querySelector(`[data-pdl="${name}"]`);
     const el = { typed: q("typed"), dirty: q("dirty"), outline: q("outline"), pop: q("pop"), cm: q("cm"), fig: q("fig") };
@@ -226,7 +225,8 @@
     };
     const schedule = () => {
       if (timer || paused || !visible || document.hidden) return;
-      timer = window.setTimeout(tick, next < steps.length ? steps[next][0] : T.hold);
+      const wait = next < steps.length ? steps[next][0] : root.classList.contains("is-resetting") ? T.fade : T.hold;
+      timer = window.setTimeout(tick, wait);
     };
     const stop = () => { window.clearTimeout(timer); timer = 0; };
     const sync = () => {
