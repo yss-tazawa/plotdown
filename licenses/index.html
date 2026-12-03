@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third-Party Licenses — Plotdown</title>
+<meta name="description" content="The third-party components that ship with Plotdown and their licenses.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plotdown">
+<meta property="og:title" content="Third-Party Licenses — Plotdown">
+<meta property="og:description" content="The third-party components that ship with Plotdown and their licenses.">
+<meta property="og:image" content="https://plotdown.app/assets/og-image.png">
+<meta property="og:url" content="https://plotdown.app/licenses/">
+<link rel="canonical" href="https://plotdown.app/licenses/">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/assets/icon-64.png" width="32" height="32" alt=""><span>Plotdown</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/#features">Features</a>
+      <a href="/#get">Get Plotdown</a>
+      <a href="/#alpha">About the alpha</a>
+      <a href="/#support">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+    <article class="prose">
+<h1 id="third-party-licenses">Third-Party Licenses</h1>
+<p>Plotdown ships with the third-party components listed below. Each component keeps its own license;
+the full license texts are linked from this page. The Plotdown application code itself is not covered by
+these licenses.</p>
+<h2 id="source-code">Source code</h2>
+<p>Some of the components below are licensed under terms that require their source code to be made
+available. Each section below names the component, its version and its license.</p>
+<ul>
+<li>Graphviz, under the Eclipse Public License 1.0, both the build that ships with Plotdown and the
+build inside the PlantUML jar (see &quot;Graphviz&quot; and &quot;Graphviz inside the PlantUML jar&quot;).</li>
+<li>The libraries used by Graphviz that are licensed under the GNU Lesser General Public License
+(LGPL) (see &quot;Graphviz (macOS) bundled libraries&quot; and &quot;Graphviz (Windows) bundled DLLs&quot;).</li>
+<li>FFmpeg, under the LGPL, which ships inside Electron (see &quot;FFmpeg&quot;).</li>
+<li>The Eclipse Temurin Java runtime, under the GNU General Public License v2.0 with the Classpath
+Exception (see &quot;Eclipse Temurin&quot;).</li>
+</ul>
+<p>For every released version of Plotdown, <a href="/source/">https://plotdown.app/source</a> lists these components and
+their versions. It provides a copy of the complete corresponding source code of the LGPL libraries,
+FFmpeg and Eclipse Temurin, and links to the place where the Graphviz project publishes the source
+code of Graphviz.</p>
+<p>For at least three years after we (JS Software Studio, the publisher of Plotdown) last distribute a
+version of Plotdown, we will also give any third party a complete machine-readable copy of the
+corresponding source code of the components listed above (Graphviz, the LGPL libraries that
+Graphviz uses, FFmpeg and Eclipse Temurin) for that version, on a medium customarily used for
+software interchange, for a charge no more than our cost of physically performing the
+distribution. To ask for it, write to support@plotdown.app with the Plotdown version and platform.</p>
+<p>Your rights in the LGPL libraries and FFmpeg come from the LGPL itself, and the Plotdown license
+terms do not limit them. You may also replace the bundled copies with your modified versions for your
+own use, and reverse engineer Plotdown to the extent necessary to debug such modifications.</p>
+<p>The source code of PlantUML, D2 and elkjs is published by their developers; their sections below and
+<a href="/source/">https://plotdown.app/source</a> say where.</p>
+<h2 id="bundled-components">Bundled components</h2>
+<h3 id="plantuml">PlantUML</h3>
+<ul>
+<li>Version: 1.2026.10</li>
+<li>License: GNU General Public License v3.0 (GPL-3.0) — see <a href="PlantUML-LICENSE.txt"><code>PlantUML-LICENSE.txt</code></a></li>
+<li>Copyright: (C) 2009-2024 Arnaud Roques</li>
+<li>Source: <a href="https://github.com/plantuml/plantuml/releases/tag/v1.2026.10">https://github.com/plantuml/plantuml/releases/tag/v1.2026.10</a> (the jar is
+<a href="https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-1.2026.10.jar"><code>https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-1.2026.10.jar</code></a>)</li>
+<li>Corresponding source: the upstream project provides the source of this version both as the
+repository at the tag v1.2026.10, including its build scripts and standard library
+(<a href="https://github.com/plantuml/plantuml/archive/refs/tags/v1.2026.10.tar.gz">https://github.com/plantuml/plantuml/archive/refs/tags/v1.2026.10.tar.gz</a>), and as the Java sources
+of the jar (<a href="https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-1.2026.10-sources.jar">https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-1.2026.10-sources.jar</a>)</li>
+<li>Shipped as: <code>plantuml.jar</code>, unmodified. Plotdown runs it as a separate program.</li>
+<li>The jar embeds further components of its own (JLaTeXMath under GPL-2.0-or-later and others);
+their notices ship inside the jar under <code>META-INF/</code>.</li>
+</ul>
+<h4 id="graphviz-inside-the-plantuml-jar">Graphviz inside the PlantUML jar</h4>
+<p>Graphviz 2.44.1 for Windows is packed in <code>net/sourceforge/plantuml/windowsdot/graphviz.dat</code> of the
+PlantUML jar; its source code is available at
+<a href="https://www2.graphviz.org/Packages/stable/portable_source/graphviz-2.44.1.tar.gz">https://www2.graphviz.org/Packages/stable/portable_source/graphviz-2.44.1.tar.gz</a>
+(tag: <a href="https://gitlab.com/graphviz/graphviz/-/tree/2.44.1">https://gitlab.com/graphviz/graphviz/-/tree/2.44.1</a>). It is distributed under the Eclipse
+Public License 1.0 (see <a href="Graphviz-LICENSE.txt"><code>Graphviz-LICENSE.txt</code></a>; the terms in &quot;Graphviz&quot; below apply to it as well).</p>
+<h4 id="graphics-inside-the-plantuml-jar-that-require-attribution">Graphics inside the PlantUML jar that require attribution</h4>
+<ul>
+<li>Emoji graphics (<code>net/sourceforge/plantuml/emoji/</code> in the PlantUML jar): Twemoji v14.0.2, Copyright
+2019 Twitter, Inc and other contributors, licensed under CC BY 4.0
+(<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). Source: <a href="https://github.com/twitter/twemoji/tree/v14.0.2">https://github.com/twitter/twemoji/tree/v14.0.2</a>.
+The PlantUML project adapted the graphics for PlantUML; Plotdown ships them as they are in the jar.</li>
+<li>AWS Architecture Icons (<code>awslib</code>, <code>awslib10</code>, <code>awslib14</code>, <code>awslib20</code> in the PlantUML standard
+library): from AWS Icons for PlantUML (<a href="https://github.com/awslabs/aws-icons-for-plantuml">https://github.com/awslabs/aws-icons-for-plantuml</a>), Copyright
+Amazon.com, Inc. or its affiliates, licensed under CC BY-ND 2.0
+(<a href="https://creativecommons.org/licenses/by-nd/2.0/">https://creativecommons.org/licenses/by-nd/2.0/</a>). Shipped as they are in the jar; the jar is not
+modified, so the license notices in its files (<code>SPDX-License-Identifier: CC-BY-ND-2.0</code>) are kept.</li>
+<li>Open Security Architecture icons (<code>osa</code>, <code>osa2</code> in the PlantUML standard library): by Open Security
+Architecture (<a href="https://www.opensecurityarchitecture.org/">https://www.opensecurityarchitecture.org/</a>), licensed under CC BY-SA 4.0
+(<a href="https://creativecommons.org/licenses/by-sa/4.0/">https://creativecommons.org/licenses/by-sa/4.0/</a>). The PlantUML standard library turned them into
+sprites; Plotdown ships them as they are in the jar.</li>
+<li>Font Awesome icons (<code>font-awesome</code>, <code>font-awesome-5</code> and <code>font-awesome-6</code> in <code>tupadr3</code> of the
+PlantUML standard library, from <a href="https://github.com/tupadr3/plantuml-icon-font-sprites">https://github.com/tupadr3/plantuml-icon-font-sprites</a> 3.0.0):
+<ul>
+<li>Font Awesome 5 and 6 Free icons: by Fonticons, Inc. (<a href="https://fontawesome.com">https://fontawesome.com</a>), licensed under
+CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>).</li>
+<li>Font Awesome 4: Font Awesome by Dave Gandy (<a href="http://fontawesome.io">http://fontawesome.io</a>); its font is licensed under
+the SIL Open Font License 1.1 (<a href="https://openfontlicense.org">https://openfontlicense.org</a>).</li>
+<li>The PlantUML standard library turned them into sprites; Plotdown ships them as they are in the
+jar.</li>
+</ul>
+</li>
+</ul>
+<h3 id="graphviz">Graphviz</h3>
+<ul>
+<li>Version: 16.1.2 (the same pinned version on macOS and Windows)</li>
+<li>License: Eclipse Public License 1.0 (EPL-1.0) — see <a href="Graphviz-LICENSE.txt"><code>Graphviz-LICENSE.txt</code></a></li>
+<li>Copyright: (C) AT&amp;T Corp. and the Graphviz contributors</li>
+<li>Source: <a href="https://gitlab.com/graphviz/graphviz">https://gitlab.com/graphviz/graphviz</a> (source archive for both platforms
+<a href="https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/graphviz-16.1.2.tar.xz"><code>https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/graphviz-16.1.2.tar.xz</code></a>; the Windows binaries come from
+<a href="https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/windows_10_cmake_Release_Graphviz-16.1.2-win64.zip"><code>https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/windows_10_cmake_Release_Graphviz-16.1.2-win64.zip</code></a>)</li>
+<li>Shipped as:
+<ul>
+<li>macOS — <code>dot</code> plus the shared libraries it needs in <code>dot_libs/</code> (see the table below)</li>
+<li>Windows — <code>dot.exe</code> and its DLLs, laid out flat next to the executable (see the table below)</li>
+</ul>
+</li>
+</ul>
+<p>On macOS <code>dot</code> is the build that Homebrew makes from that source archive with its <code>graphviz</code>
+formula (<code>dot -V</code> reports <strong>graphviz 16.1.2</strong>); on Windows it is the official portable build of
+the same version.</p>
+<p>Graphviz is distributed under the Eclipse Public License 1.0 (see <a href="Graphviz-LICENSE.txt"><code>Graphviz-LICENSE.txt</code></a>), not under
+the Plotdown license terms. It is provided on an &quot;AS IS&quot; basis, without warranties or conditions of
+any kind, either express or implied, including warranties or conditions of title, non-infringement,
+merchantability and fitness for a particular purpose; these are disclaimed on behalf of all
+Contributors (as defined in the Eclipse Public License). No Contributor is liable for any damages, including direct, indirect, special,
+incidental and consequential damages such as lost profits. Any provisions of the Plotdown license
+terms that differ from the Eclipse Public License are offered by JS Software Studio alone and not by
+any other party. The source code of Graphviz is available under the Eclipse Public License from the
+Graphviz project at the location given above, and from JS Software Studio on request as described
+in &quot;Source code&quot; above.</p>
+<h4 id="graphviz-macos-bundled-libraries">Graphviz (macOS) bundled libraries</h4>
+<p><code>dot</code> is built against Homebrew libraries, which are copied next to it. They are the builds that
+Homebrew installs with the <code>graphviz</code> formula, at the versions listed below (the versions Homebrew
+had installed when this version of Plotdown was built). Their source code is not changed; when the
+bundle is made, their install names are rewritten to <code>@loader_path</code> and they are signed with the
+application. Except for the <code>graphviz</code> row, they are <strong>not</strong> covered by the Graphviz license; each
+keeps its own. The files in the <code>graphviz</code> row (the Graphviz libraries and the <code>libgvplugin_*.dylib</code>
+plugins) are part of Graphviz itself. Full texts are in <code>dot_libs/</code>. The GNU and Mozilla licenses are
+there once each (<code>dot_libs/&lt;SPDX-ID&gt;.txt</code>). For each of the other libraries, <code>dot_libs/&lt;formula&gt;.txt</code>
+holds the license files of that library from the Homebrew Cellar, with its copyright notices; for
+aom and webp it also holds <code>PATENTS</code>, and for jpeg-turbo <code>README.ijg</code>, from their source archives,
+because the Cellar does not carry them. fontconfig's <code>LicenseRef-Homebrew-public-domain</code> parts are in
+the public domain and have no license text. For the libraries under the GNU LGPL, the upstream source archive, the Homebrew
+formula each was built from and the patches that formula applies are available as described in
+&quot;Source code&quot; above.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bundled file(s)</th>
+<th>Formula and version</th>
+<th>License (SPDX)</th>
+<th>Copyright</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>libaom.3.dylib</code></td>
+<td>aom 3.15.3</td>
+<td>BSD-2-Clause</td>
+<td>Copyright (c) 2016, Alliance for Open Media. All rights reserved.</td>
+<td><a href="https://aomedia.googlesource.com/aom">https://aomedia.googlesource.com/aom</a></td>
+</tr>
+<tr>
+<td><code>libbrotlicommon.1.dylib</code>, <code>libbrotlidec.1.dylib</code></td>
+<td>brotli 1.2.1</td>
+<td>MIT</td>
+<td>Copyright (c) 2009, 2010, 2013-2016 by the Brotli Authors.</td>
+<td><a href="https://github.com/google/brotli">https://github.com/google/brotli</a></td>
+</tr>
+<tr>
+<td><code>libcairo-gobject.2.dylib</code>, <code>libcairo.2.dylib</code></td>
+<td>cairo 1.18.6</td>
+<td>LGPL-2.1-only OR MPL-1.1</td>
+<td>—</td>
+<td><a href="https://cairographics.org/">https://cairographics.org/</a></td>
+</tr>
+<tr>
+<td><code>libdav1d.7.dylib</code></td>
+<td>dav1d 1.5.5</td>
+<td>BSD-2-Clause</td>
+<td>Copyright © 2018-2025, VideoLAN and dav1d authors</td>
+<td><a href="https://code.videolan.org/videolan/dav1d">https://code.videolan.org/videolan/dav1d</a></td>
+</tr>
+<tr>
+<td><code>libfontconfig.1.dylib</code></td>
+<td>fontconfig 2.18.4</td>
+<td>HPND-sell-variant AND Unicode-3.0 AND MIT-Modern-Variant AND MIT AND LicenseRef-Homebrew-public-domain</td>
+<td>Copyright © 2000,2001,2002,2003,2004,2006,2007 Keith Packard</td>
+<td><a href="https://wiki.freedesktop.org/www/Software/fontconfig/">https://wiki.freedesktop.org/www/Software/fontconfig/</a></td>
+</tr>
+<tr>
+<td><code>libfreetype.6.dylib</code></td>
+<td>freetype 2.15.0</td>
+<td>FTL</td>
+<td>—</td>
+<td><a href="https://www.freetype.org/">https://www.freetype.org/</a></td>
+</tr>
+<tr>
+<td><code>libfribidi.0.dylib</code></td>
+<td>fribidi 1.0.18</td>
+<td>GPL-2.0-or-later AND LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://github.com/fribidi/fribidi">https://github.com/fribidi/fribidi</a></td>
+</tr>
+<tr>
+<td><code>libgd.3.dylib</code></td>
+<td>gd 2.3.3_6</td>
+<td>GD</td>
+<td>—</td>
+<td><a href="https://libgd.github.io/">https://libgd.github.io/</a></td>
+</tr>
+<tr>
+<td><code>libgdk_pixbuf-2.0.0.dylib</code></td>
+<td>gdk-pixbuf 2.44.8</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://gtk.org">https://gtk.org</a></td>
+</tr>
+<tr>
+<td><code>libintl.8.dylib</code></td>
+<td>gettext 1.0</td>
+<td>GPL-3.0-or-later AND LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://www.gnu.org/software/gettext/">https://www.gnu.org/software/gettext/</a></td>
+</tr>
+<tr>
+<td><code>libgio-2.0.0.dylib</code>, <code>libglib-2.0.0.dylib</code>, <code>libgmodule-2.0.0.dylib</code>, <code>libgobject-2.0.0.dylib</code>, <code>libgthread-2.0.0.dylib</code></td>
+<td>glib 2.90.1</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://docs.gtk.org/glib/">https://docs.gtk.org/glib/</a></td>
+</tr>
+<tr>
+<td><code>libgraphite2.3.dylib</code></td>
+<td>graphite2 1.3.15</td>
+<td>MIT OR MPL-2.0 OR LGPL-2.1-or-later OR GPL-2.0-or-later</td>
+<td>Copyright 2010, SIL International</td>
+<td><a href="https://graphite.sil.org/">https://graphite.sil.org/</a></td>
+</tr>
+<tr>
+<td><code>libcdt.6.dylib</code>, <code>libcgraph.10.dylib</code>, <code>libgvc.7.dylib</code>, <code>libgvplugin_core.8.dylib</code>, <code>libgvplugin_dot_layout.8.dylib</code>, <code>libgvplugin_gd.8.dylib</code>, <code>libgvplugin_kitty.8.dylib</code>, <code>libgvplugin_neato_layout.8.dylib</code>, <code>libgvplugin_pango.8.dylib</code>, <code>libgvplugin_quartz.8.dylib</code>, <code>libgvplugin_rsvg.8.dylib</code>, <code>libgvplugin_vt.8.dylib</code>, <code>libgvplugin_webp.8.dylib</code>, <code>libpathplan.4.dylib</code>, <code>libxdot.5.dylib</code></td>
+<td>graphviz 16.1.2</td>
+<td>EPL-1.0</td>
+<td>—</td>
+<td><a href="https://graphviz.org/">https://graphviz.org/</a></td>
+</tr>
+<tr>
+<td><code>libgts-0.7.5.dylib</code></td>
+<td>gts 0.7.6_4</td>
+<td>LGPL-2.0-or-later</td>
+<td>—</td>
+<td><a href="https://gts.sourceforge.net/">https://gts.sourceforge.net/</a></td>
+</tr>
+<tr>
+<td><code>libharfbuzz.0.dylib</code></td>
+<td>harfbuzz 15.2.0</td>
+<td>MIT</td>
+<td>Copyright © 2010-2022  Google, Inc.</td>
+<td><a href="https://github.com/harfbuzz/harfbuzz">https://github.com/harfbuzz/harfbuzz</a></td>
+</tr>
+<tr>
+<td><code>libjpeg.8.dylib</code></td>
+<td>jpeg-turbo 3.2.1</td>
+<td>IJG AND Zlib AND BSD-3-Clause</td>
+<td>Copyright (C) 2009-2026 D. R. Commander</td>
+<td><a href="https://www.libjpeg-turbo.org/">https://www.libjpeg-turbo.org/</a></td>
+</tr>
+<tr>
+<td><code>libavif.16.dylib</code></td>
+<td>libavif 1.4.2</td>
+<td>BSD-2-Clause</td>
+<td>Copyright 2019 Joe Drago. All rights reserved.</td>
+<td><a href="https://github.com/AOMediaCodec/libavif">https://github.com/AOMediaCodec/libavif</a></td>
+</tr>
+<tr>
+<td><code>libdatrie.1.dylib</code></td>
+<td>libdatrie 0.2.14</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://github.com/tlwg/libdatrie">https://github.com/tlwg/libdatrie</a></td>
+</tr>
+<tr>
+<td><code>libpng16.16.dylib</code></td>
+<td>libpng 1.6.59</td>
+<td>libpng-2.0</td>
+<td>Copyright (c) 1995-2026 The PNG Reference Library Authors.</td>
+<td><a href="https://www.libpng.org/pub/png/libpng.html">https://www.libpng.org/pub/png/libpng.html</a></td>
+</tr>
+<tr>
+<td><code>librsvg-2.2.dylib</code></td>
+<td>librsvg 2.63.4_1</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://wiki.gnome.org/Projects/LibRsvg">https://wiki.gnome.org/Projects/LibRsvg</a></td>
+</tr>
+<tr>
+<td><code>libthai.0.dylib</code></td>
+<td>libthai 0.1.30</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://linux.thai.net/projects/libthai">https://linux.thai.net/projects/libthai</a></td>
+</tr>
+<tr>
+<td><code>libtiff.6.dylib</code></td>
+<td>libtiff 4.7.2</td>
+<td>libtiff</td>
+<td>Copyright © 1988-1997 Sam Leffler</td>
+<td><a href="https://libtiff.gitlab.io/libtiff/">https://libtiff.gitlab.io/libtiff/</a></td>
+</tr>
+<tr>
+<td><code>libltdl.7.dylib</code></td>
+<td>libtool 2.6.2</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://www.gnu.org/software/libtool/">https://www.gnu.org/software/libtool/</a></td>
+</tr>
+<tr>
+<td><code>libvmaf.3.dylib</code></td>
+<td>libvmaf 3.2.1</td>
+<td>BSD-2-Clause-Patent</td>
+<td>Copyright (c) 2020 Netflix, Inc.</td>
+<td><a href="https://github.com/Netflix/vmaf">https://github.com/Netflix/vmaf</a></td>
+</tr>
+<tr>
+<td><code>libX11.6.dylib</code></td>
+<td>libx11 1.8.14</td>
+<td>MIT</td>
+<td>—</td>
+<td><a href="https://www.x.org/">https://www.x.org/</a></td>
+</tr>
+<tr>
+<td><code>libXau.6.dylib</code></td>
+<td>libxau 1.0.12</td>
+<td>MIT</td>
+<td>Copyright 1988, 1993, 1994, 1998  The Open Group</td>
+<td><a href="https://www.x.org/">https://www.x.org/</a></td>
+</tr>
+<tr>
+<td><code>libxcb-render.0.dylib</code>, <code>libxcb-shm.0.dylib</code>, <code>libxcb.1.dylib</code></td>
+<td>libxcb 1.17.0</td>
+<td>MIT</td>
+<td>Copyright (C) 2001-2006 Bart Massey, Jamey Sharp, and Josh Triplett.</td>
+<td><a href="https://www.x.org/">https://www.x.org/</a></td>
+</tr>
+<tr>
+<td><code>libXdmcp.6.dylib</code></td>
+<td>libxdmcp 1.1.5</td>
+<td>MIT</td>
+<td>Copyright 1989, 1998  The Open Group</td>
+<td><a href="https://www.x.org/">https://www.x.org/</a></td>
+</tr>
+<tr>
+<td><code>libXext.6.dylib</code></td>
+<td>libxext 1.3.7</td>
+<td>MIT</td>
+<td>Copyright 1986, 1987, 1988, 1989, 1994, 1998  The Open Group</td>
+<td><a href="https://www.x.org/">https://www.x.org/</a></td>
+</tr>
+<tr>
+<td><code>libXrender.1.dylib</code></td>
+<td>libxrender 0.9.13</td>
+<td>MIT</td>
+<td>Copyright © 2001,2003 Keith Packard</td>
+<td><a href="https://www.x.org/">https://www.x.org/</a></td>
+</tr>
+<tr>
+<td><code>libpango-1.0.0.dylib</code>, <code>libpangocairo-1.0.0.dylib</code>, <code>libpangoft2-1.0.0.dylib</code></td>
+<td>pango 1.58.2</td>
+<td>LGPL-2.0-or-later</td>
+<td>—</td>
+<td><a href="https://www.gtk.org/docs/architecture/pango">https://www.gtk.org/docs/architecture/pango</a></td>
+</tr>
+<tr>
+<td><code>libpcre2-8.0.dylib</code></td>
+<td>pcre2 10.49</td>
+<td>BSD-3-Clause</td>
+<td>—</td>
+<td><a href="https://www.pcre.org/">https://www.pcre.org/</a></td>
+</tr>
+<tr>
+<td><code>libpixman-1.0.dylib</code></td>
+<td>pixman 0.46.4</td>
+<td>MIT</td>
+<td>—</td>
+<td><a href="https://cairographics.org/">https://cairographics.org/</a></td>
+</tr>
+<tr>
+<td><code>libsharpyuv.0.dylib</code>, <code>libwebp.7.dylib</code></td>
+<td>webp 1.6.0</td>
+<td>BSD-3-Clause</td>
+<td>Copyright (c) 2010, Google Inc. All rights reserved.</td>
+<td><a href="https://developers.google.com/speed/webp/">https://developers.google.com/speed/webp/</a></td>
+</tr>
+<tr>
+<td><code>liblzma.5.dylib</code></td>
+<td>xz 5.8.4</td>
+<td>0BSD AND GPL-2.0-or-later</td>
+<td>Copyright (C) The XZ Utils authors and contributors</td>
+<td><a href="https://tukaani.org/xz/">https://tukaani.org/xz/</a></td>
+</tr>
+<tr>
+<td><code>libzstd.1.dylib</code></td>
+<td>zstd 1.5.7_1</td>
+<td>(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT</td>
+<td>Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.</td>
+<td><a href="https://facebook.github.io/zstd/">https://facebook.github.io/zstd/</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Homebrew's <code>libtool</code> formula declares GPL-2.0-or-later, the license of the libtool tools. The only part of it that ships,
+libltdl (<code>libltdl.7.dylib</code>), is under the LGPL v2.1 or later with a special exception (see
+<code>libltdl/ltdl.c</code> and <code>libltdl/COPYING.LIB</code> in the libtool 2.6.2 source archive), so the table
+gives that license.</p>
+<p>Likewise, the GPL parts of the gettext, fribidi and xz formulas cover tools that Plotdown does not
+ship; the shipped libraries are <code>libintl</code> (LGPL-2.1-or-later), <code>libfribidi</code> (LGPL-2.1-or-later) and
+<code>liblzma</code> (0BSD). Where a library is offered under a choice, Plotdown uses graphite2 under MIT, zstd
+under BSD-3-Clause and cairo under LGPL-2.1-only.</p>
+<p>FreeType (<code>libfreetype.6.dylib</code>) is offered under a choice of the FreeType License (FTL) or the GNU
+GPL v2 or later. Plotdown uses it under the FTL, not the GPL. The Cellar copy only describes that
+choice, so <a href="dot_libs/freetype.txt"><code>dot_libs/freetype.txt</code></a> also holds <code>docs/FTL.TXT</code> from the freetype 2.15.0 source archive.
+As the FTL requires:</p>
+<p>Portions of this software are copyright © 2026 The FreeType Project
+(<a href="https://www.freetype.org">https://www.freetype.org</a>). All rights reserved.</p>
+<h4 id="graphviz-windows-bundled-dlls">Graphviz (Windows) bundled DLLs</h4>
+<p>The Windows build is the official portable release, unpacked as-is. Its archive carries no license
+files of its own, so the terms are those of the upstream projects. The Microsoft Visual C++ runtime
+(<code>msvcp140*.dll</code>, <code>vcruntime140*.dll</code>, <code>concrt140.dll</code>) is redistributed under the Microsoft Visual
+Studio redistributable terms.</p>
+<p>The libraries are the builds that the Graphviz project ships in that archive, at the versions that
+archive contains; they are not the same builds or versions as the macOS libraries above. The DLLs under the GNU
+LGPL are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bundled file(s)</th>
+<th>Component and version</th>
+<th>License (SPDX)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>glib-2.0-0.dll</code>, <code>gobject-2.0-0.dll</code>, <code>gio-2.0-0.dll</code>, <code>gmodule-2.0-0.dll</code></td>
+<td>GLib 2.78.4</td>
+<td>LGPL-2.1-or-later</td>
+</tr>
+<tr>
+<td><code>pango-1.0-0.dll</code>, <code>pangocairo-1.0-0.dll</code>, <code>pangoft2-1.0-0.dll</code>, <code>pangowin32-1.0-0.dll</code></td>
+<td>Pango 1.50.14</td>
+<td>LGPL-2.0-or-later</td>
+</tr>
+<tr>
+<td><code>cairo-2.dll</code></td>
+<td>cairo 1.18.0</td>
+<td>LGPL-2.1-only OR MPL-1.1</td>
+</tr>
+<tr>
+<td><code>fribidi-0.dll</code></td>
+<td>GNU FriBidi 1.0.13</td>
+<td>LGPL-2.1-or-later</td>
+</tr>
+<tr>
+<td><code>iconv-2.dll</code></td>
+<td>GNU libiconv 1.17</td>
+<td>LGPL-2.1-or-later</td>
+</tr>
+<tr>
+<td><code>intl-8.dll</code></td>
+<td>GNU gettext (libintl) 0.22.5</td>
+<td>LGPL-2.1-or-later</td>
+</tr>
+<tr>
+<td><code>gts.dll</code></td>
+<td>GTS 0.7.6</td>
+<td>LGPL-2.0-or-later</td>
+</tr>
+<tr>
+<td><code>ANN.dll</code></td>
+<td>ANN 1.1.2</td>
+<td>LGPL-2.1-or-later</td>
+</tr>
+<tr>
+<td><code>getopt.dll</code></td>
+<td>getopt-win32 1.1.0.20220925</td>
+<td>LGPL-3.0-only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Full texts of the LGPL versions and of MPL-1.1 are in <code>dot_libs/</code> (<code>LGPL-2.0-or-later.txt</code>,
+<code>LGPL-2.1-or-later.txt</code>, <code>LGPL-2.1-only.txt</code>, <code>LGPL-3.0-only.txt</code>, <code>MPL-1.1.txt</code>). LGPL-3.0 is a set of
+additional permissions on the GNU General Public License v3.0, whose text is in
+<a href="dot_libs/GPL-3.0-or-later.txt"><code>dot_libs/GPL-3.0-or-later.txt</code></a>. All of these DLLs except <code>ANN.dll</code> were built with
+vcpkg; <code>ANN.dll</code> is a build of the upstream ANN 1.1.2 source with its Visual Studio project. For
+each of them, the upstream source archive and, for the vcpkg builds, the vcpkg port (the build recipe
+and its patches) are available as described in &quot;Source code&quot; above. <code>getopt.dll</code> was built with the
+vcpkg port <code>getopt-win32</code> 1.1.0.20220925 (<a href="https://github.com/microsoft/vcpkg">https://github.com/microsoft/vcpkg</a>) from
+<a href="https://github.com/xiaozhuai/getopt-win32">https://github.com/xiaozhuai/getopt-win32</a> at commit b69a586f0b1aa37b77c3cf0a9dedba1900007678; that
+repository is no longer available; the copy we provide contains the files of that commit.</p>
+<p>The other libraries in the archive that are not part of Graphviz (brotli, bzip2, expat, fontconfig,
+FreeType, HarfBuzz, libffi, libgd, libjpeg-turbo, liblzma, libpng, libwebp, PCRE2, pixman, Tcl,
+LibTIFF and zlib) are listed with their versions in <a href="EMBEDDED-COMPONENTS.csv"><code>EMBEDDED-COMPONENTS.csv</code></a>, and their license
+texts are in <a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a>.</p>
+<p>DLLs in <code>bin/</code> of the 16.1.2 archive: <code>ANN.dll</code>, <code>brotlicommon.dll</code>, <code>brotlidec.dll</code>, <code>bz2.dll</code>,
+<code>cairo-2.dll</code>, <code>cdt.dll</code>, <code>cgraph++.dll</code>, <code>cgraph.dll</code>, <code>concrt140.dll</code>, <code>ffi-8.dll</code>,
+<code>fontconfig-1.dll</code>, <code>freetype.dll</code>, <code>fribidi-0.dll</code>, <code>gdtclft.dll</code>, <code>getopt.dll</code>, <code>gio-2.0-0.dll</code>,
+<code>glib-2.0-0.dll</code>, <code>gmodule-2.0-0.dll</code>, <code>gobject-2.0-0.dll</code>, <code>gts.dll</code>, <code>gvc++.dll</code>, <code>gvc.dll</code>,
+<code>gvplugin_core.dll</code>, <code>gvplugin_dot_layout.dll</code>, <code>gvplugin_gd.dll</code>, <code>gvplugin_gdiplus.dll</code>,
+<code>gvplugin_kitty.dll</code>, <code>gvplugin_neato_layout.dll</code>, <code>gvplugin_pango.dll</code>, <code>gvplugin_vt.dll</code>,
+<code>gvplugin_webp.dll</code>, <code>gvpr.dll</code>, <code>harfbuzz.dll</code>, <code>iconv-2.dll</code>, <code>intl-8.dll</code>, <code>jpeg62.dll</code>,
+<code>libexpat.dll</code>, <code>libgd.dll</code>, <code>liblzma.dll</code>, <code>libpng16.dll</code>, <code>libsharpyuv.dll</code>, <code>libwebp.dll</code>,
+<code>msvcp140.dll</code>, <code>msvcp140_1.dll</code>, <code>msvcp140_2.dll</code>, <code>msvcp140_atomic_wait.dll</code>,
+<code>msvcp140_codecvt_ids.dll</code>, <code>pango-1.0-0.dll</code>, <code>pangocairo-1.0-0.dll</code>, <code>pangoft2-1.0-0.dll</code>,
+<code>pangowin32-1.0-0.dll</code>, <code>pathplan.dll</code>, <code>pcre2-8.dll</code>, <code>pixman-1-0.dll</code>, <code>tcl86t.dll</code>,
+<code>tcldot.dll</code>, <code>tcldot_builtin.dll</code>, <code>tclplan.dll</code>, <code>tiff.dll</code>, <code>vcruntime140.dll</code>,
+<code>vcruntime140_1.dll</code>, <code>xdot.dll</code>, <code>zlib1.dll</code>.</p>
+<h3 id="eclipse-temurin-java-runtime">Eclipse Temurin (Java runtime)</h3>
+<ul>
+<li>Version: Temurin JDK 21.0.13.1+2 (21 LTS; the same pinned build on macOS and Windows)</li>
+<li>License: GNU General Public License v2.0 with the Classpath Exception — see <a href="JRE-LICENSE.txt"><code>JRE-LICENSE.txt</code></a></li>
+<li>Copyright: (C) Oracle and/or its affiliates, and the OpenJDK contributors</li>
+<li>Source: <a href="https://github.com/adoptium/jdk21u">https://github.com/adoptium/jdk21u</a> (builds from <a href="https://adoptium.net/">https://adoptium.net/</a>; the binary is
+<code>https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_&lt;arch&gt;_&lt;os&gt;_hotspot_21.0.13.1_2.&lt;ext&gt;</code>)</li>
+<li>Shipped as: <code>jre/</code>, a runtime image made from that JDK with <code>jlink</code>, containing only the modules
+PlantUML uses (java.base, java.compiler, java.desktop, java.logging, java.prefs, java.scripting,
+jdk.unsupported, jdk.charsets, jdk.crypto.ec and the modules they require), with the image's own
+<code>legal/</code> folder and the JDK's <code>NOTICE</code> file as <code>jre/NOTICE</code></li>
+<li>Corresponding source: the source archive that Adoptium publishes with this release
+(<code>OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz</code>), available as described in &quot;Source code&quot; above</li>
+</ul>
+<h3 id="electron-and-chromium">Electron and Chromium</h3>
+<ul>
+<li>Version: Electron 43.1.1 (Chromium 150.0.7871.114)</li>
+<li>License: MIT — see <code>LICENSE.electron.txt</code> (Copyright (c) Electron contributors, Copyright (c)
+2013-2020 GitHub Inc.); the licenses of Chromium and of the components inside it are listed in
+<code>LICENSES.chromium.html</code></li>
+<li>Source: <a href="https://github.com/electron/electron/tree/v43.1.1">https://github.com/electron/electron/tree/v43.1.1</a></li>
+<li>Shipped as: the application runtime, unmodified except for FFmpeg (see below). The two license
+files ship with the application as Electron provides them (not in this folder).</li>
+</ul>
+<p>On macOS the runtime also contains Mantle and ReactiveObjC (both MIT), which <code>LICENSES.chromium.html</code>
+does not list; they are in <a href="EMBEDDED-COMPONENTS.csv"><code>EMBEDDED-COMPONENTS.csv</code></a> and <a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a>.</p>
+<h3 id="ffmpeg">FFmpeg</h3>
+<ul>
+<li>Version: the FFmpeg build that Electron publishes for Electron 43.1.1
+(<code>ffmpeg-v43.1.1-&lt;platform&gt;-&lt;arch&gt;.zip</code>, which is built without proprietary codecs such as H.264 and AAC), built from
+Chromium's copy of FFmpeg at commit ad41607c61898cf7150e0fb20fe4bbabd44922a3 (version string
+<code>git-2026-05-18-f9a9429269</code>)</li>
+<li>License: GNU Lesser General Public License v2.1 or later (LGPL-2.1-or-later) — see
+<a href="dot_libs/LGPL-2.1-or-later.txt"><code>dot_libs/LGPL-2.1-or-later.txt</code></a></li>
+<li>Source: <a href="https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/ad41607c61898cf7150e0fb20fe4bbabd44922a3">https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/ad41607c61898cf7150e0fb20fe4bbabd44922a3</a></li>
+<li>Corresponding source: available as described in &quot;Source code&quot; above</li>
+<li>Shipped as: <code>ffmpeg.dll</code> (Windows) and <code>libffmpeg.dylib</code> (macOS). When the application is packaged,
+this build replaces the FFmpeg library of the Electron runtime.</li>
+</ul>
+<h2 id="components-inside-npm-packages-under-their-own-license">Components inside npm packages under their own license</h2>
+<p>These ship inside an npm dependency but are licensed separately from it. The components inside the
+npm packages are listed in <a href="EMBEDDED-COMPONENTS.csv"><code>EMBEDDED-COMPONENTS.csv</code></a> and <a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a> (see &quot;npm
+dependencies&quot; below). The following are also described here: those that ship as separate files and
+those whose license asks for more than its text (a source location, a chosen license or a credit).</p>
+<h3 id="katex-fonts">KaTeX fonts</h3>
+<ul>
+<li>Version: the fonts of katex 0.19.1</li>
+<li>License: SIL Open Font License 1.1 (OFL-1.1) — see <a href="KaTeX-Fonts-OFL.txt"><code>KaTeX-Fonts-OFL.txt</code></a></li>
+<li>Copyright (as stated in each font's metadata):
+<ul>
+<li>Copyright (c) 2009-2010 Design Science, Inc.</li>
+<li>Copyright (c) 2014-2018 Khan Academy</li>
+</ul>
+</li>
+<li>Reserved Font Names: KaTeX_AMS, KaTeX_Caligraphic, KaTeX_Fraktur, KaTeX_Main, KaTeX_Math,
+KaTeX_SansSerif, KaTeX_Script, KaTeX_Size1, KaTeX_Size2, KaTeX_Size3, KaTeX_Size4,
+KaTeX_Typewriter</li>
+<li>Source: <a href="https://github.com/KaTeX/KaTeX">https://github.com/KaTeX/KaTeX</a> (fonts built by <a href="https://github.com/KaTeX/katex-fonts">https://github.com/KaTeX/katex-fonts</a>)</li>
+<li>Shipped as: the <code>KaTeX_*.woff2</code> / <code>.woff</code> / <code>.ttf</code> files in the application bundle, and the
+<code>.woff2</code> files embedded in HTML and PDF exports of documents that contain math. The fonts are
+not modified.</li>
+<li>License text: the official OFL 1.1 text from <a href="https://openfontlicense.org/documents/OFL.txt">https://openfontlicense.org/documents/OFL.txt</a>,
+retrieved 2026-10-03, unmodified (its first lines are the template for the copyright statement;
+the statements that apply are the ones listed above).</li>
+</ul>
+<h3 id="tree-sitter-java-orchard">tree-sitter-java-orchard</h3>
+<ul>
+<li>Version: 0.5.18</li>
+<li>License: MIT — see <a href="tree-sitter-java-orchard-LICENSE.txt"><code>tree-sitter-java-orchard-LICENSE.txt</code></a></li>
+<li>Copyright: Copyright (c) 2017 Ayman Nadeem</li>
+<li>Source: <a href="https://codeberg.org/grammar-orchard/tree-sitter-java-orchard">https://codeberg.org/grammar-orchard/tree-sitter-java-orchard</a></li>
+<li>Shipped as: <code>tree-sitter-java_orchard.wasm</code>, which <code>prettier-plugin-java</code> (Apache-2.0, listed
+below) copies into its own package and the application bundles for the Java formatter.</li>
+<li>License text: <a href="https://codeberg.org/grammar-orchard/tree-sitter-java-orchard/raw/tag/v0.5.18/LICENSE">https://codeberg.org/grammar-orchard/tree-sitter-java-orchard/raw/tag/v0.5.18/LICENSE</a>,
+retrieved 2026-10-03, unmodified.</li>
+</ul>
+<h3 id="elkjs-inside-mermaid-and-inside-terrastruct-d2">elkjs (inside mermaid and inside @terrastruct/d2)</h3>
+<ul>
+<li>Version: 0.12.1 (the npm package, a dependency of <code>mermaid</code>) and 0.8.2 (inside <code>@terrastruct/d2</code>,
+as stated in <code>d2layouts/d2elklayout/NOTICE.txt</code> of the d2 repository)</li>
+<li>License: Eclipse Public License 2.0 (EPL-2.0) (for 0.12.1, chosen from EPL-2.0 OR
+GPL-3.0-or-later) — see <a href="elkjs-LICENSE.txt"><code>elkjs-LICENSE.txt</code></a></li>
+<li>Copyright (as stated in the license banners of the files):
+<ul>
+<li>Copyright (c) 2017 Kiel University and others.</li>
+<li>Copyright (c) 2021 Kiel University and others.</li>
+</ul>
+</li>
+<li>Source: <a href="https://github.com/kieler/elkjs">https://github.com/kieler/elkjs</a></li>
+<li>Shipped as: 0.12.1 is bundled into the application from the npm package; 0.8.2 is <code>elk.js</code>, which
+<code>@terrastruct/d2</code> (MPL-2.0, listed below) carries Brotli-compressed in its <code>dist/browser/index.js</code>.
+Neither is modified.</li>
+<li>License text: <a href="https://raw.githubusercontent.com/kieler/elkjs/0.8.2/LICENSE.md">https://raw.githubusercontent.com/kieler/elkjs/0.8.2/LICENSE.md</a>, retrieved 2026-11-22,
+unmodified</li>
+</ul>
+<p>elkjs is distributed under the Eclipse Public License 2.0, not under the Plotdown license terms. Its
+Source Code is available under the EPL-2.0 from the upstream project, at the tags 0.12.1
+(<a href="https://github.com/kieler/elkjs/tree/0.12.1">https://github.com/kieler/elkjs/tree/0.12.1</a>) and 0.8.2 (<a href="https://github.com/kieler/elkjs/tree/0.8.2">https://github.com/kieler/elkjs/tree/0.8.2</a>).
+<code>elk.js</code> is compiled with GWT from the Java sources of the Eclipse Layout Kernel (ELK, also under the
+EPL-2.0). According to their release notes, elkjs 0.12.1 is based on ELK 0.12.1
+(<a href="https://github.com/eclipse/elk/tree/v0.12.1">https://github.com/eclipse/elk/tree/v0.12.1</a>) and elkjs 0.8.2 on ELK 0.8.1
+(<a href="https://github.com/eclipse/elk/tree/v0.8.1">https://github.com/eclipse/elk/tree/v0.8.1</a>).</p>
+<h3 id="freetype-go-inside-terrastruct-d2">Freetype-Go (inside @terrastruct/d2)</h3>
+<ul>
+<li>Version: v0.0.0-20170609003504-e2365dfdc4a0 (as listed in the Go build info of <code>d2.wasm</code>)</li>
+<li>License: FreeType License (FTL), chosen from (FTL OR GPL-2.0-or-later) — see <a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a></li>
+<li>Copyright (as stated in its source files):
+<ul>
+<li>Copyright 2010 The Freetype-Go Authors</li>
+</ul>
+</li>
+<li>Source: <a href="https://github.com/golang/freetype">https://github.com/golang/freetype</a></li>
+<li>Shipped as: part of <code>d2.wasm</code>, which <code>@terrastruct/d2</code> carries Brotli-compressed</li>
+</ul>
+<p>Freetype-Go (golang/freetype) is offered under a choice of the FreeType License (FTL) or the GNU GPL
+v2 or later (see its <code>LICENSE</code>). Plotdown uses it under the FTL, not the GPL; the FTL text is its
+<code>licenses/ftl.txt</code>, included in <a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a>. As the FTL requires:</p>
+<p>Portions of this software are copyright © 1996-2002, 2006 The FreeType Project
+(<a href="https://www.freetype.org">https://www.freetype.org</a>). All rights reserved.</p>
+<h2 id="syntax-highlighting-grammars">Syntax highlighting grammars</h2>
+<p>TextMate grammars for the diagram languages, taken unmodified from the VS Code extensions published
+on Open VSX (retrieved 2026-10-06) and bundled into the application.
+They are read by <code>vscode-textmate</code> and <code>vscode-oniguruma</code> (MIT, listed below).</p>
+<h3 id="plantuml-grammar-vscode-plantuml">PlantUML grammar (vscode-plantuml)</h3>
+<ul>
+<li>Version: jebbs.plantuml 2.18.1 (<a href="https://github.com/qjebbs/vscode-plantuml">https://github.com/qjebbs/vscode-plantuml</a>)</li>
+<li>License: MIT — see <a href="vscode-plantuml-LICENSE.txt"><code>vscode-plantuml-LICENSE.txt</code></a> (Copyright (c) 2016 jebbs)</li>
+<li>Shipped as: <code>plantuml.tmLanguage</code> (md5 162533e2786dae7512cef42ff95c7f45)</li>
+<li>Source: <a href="https://open-vsx.org/api/jebbs/plantuml/2.18.1/file/jebbs.plantuml-2.18.1.vsix">https://open-vsx.org/api/jebbs/plantuml/2.18.1/file/jebbs.plantuml-2.18.1.vsix</a> (<code>extension/syntaxes/</code>)</li>
+</ul>
+<h3 id="mermaid-grammar-vscode-mermaid-syntax-highlight">Mermaid grammar (vscode-mermaid-syntax-highlight)</h3>
+<ul>
+<li>Version: bpruitt-goddard.mermaid-markdown-syntax-highlighting 1.8.1
+(<a href="https://github.com/bpruitt-goddard/vscode-mermaid-syntax-highlight">https://github.com/bpruitt-goddard/vscode-mermaid-syntax-highlight</a>)</li>
+<li>License: MIT — see <a href="vscode-mermaid-syntax-highlight-LICENSE.txt"><code>vscode-mermaid-syntax-highlight-LICENSE.txt</code></a> (Copyright (c) 2018 Brian Pruitt-Goddard)</li>
+<li>Shipped as: <code>mermaid.tmLanguage.json</code> (md5 e5eb46307d7055629e9da282f06baf6c)</li>
+<li>Source: <a href="https://open-vsx.org/api/bpruitt-goddard/mermaid-markdown-syntax-highlighting/1.8.1/file/bpruitt-goddard.mermaid-markdown-syntax-highlighting-1.8.1.vsix">https://open-vsx.org/api/bpruitt-goddard/mermaid-markdown-syntax-highlighting/1.8.1/file/bpruitt-goddard.mermaid-markdown-syntax-highlighting-1.8.1.vsix</a> (<code>extension/out/</code>)</li>
+</ul>
+<h3 id="d2-grammars-d2-vscode">D2 grammars (d2-vscode)</h3>
+<ul>
+<li>Version: Terrastruct.d2 0.8.6 (<a href="https://github.com/terrastruct/d2-vscode">https://github.com/terrastruct/d2-vscode</a>)</li>
+<li>License: BSD-3-Clause — see <a href="d2-vscode-LICENSE.txt"><code>d2-vscode-LICENSE.txt</code></a> (Copyright 2022 Terrastruct, Inc.)</li>
+<li>Shipped as: <code>d2.tmLanguage.json</code> (md5 75f20334fcde4fd0acfbdc5fed321430) and <code>markdown.tmLanguage.json</code>
+(md5 3ca23ac4b9e120370924382666128841)</li>
+<li>Source: <a href="https://open-vsx.org/api/Terrastruct/d2/0.8.6/file/Terrastruct.d2-0.8.6.vsix">https://open-vsx.org/api/Terrastruct/d2/0.8.6/file/Terrastruct.d2-0.8.6.vsix</a> (<code>extension/syntaxes/</code>)</li>
+</ul>
+<h4 id="markdown-grammar-inside-the-d2-extension-vscode-markdown-tm-grammar">Markdown grammar inside the D2 extension (vscode-markdown-tm-grammar)</h4>
+<ul>
+<li><code>markdown.tmLanguage.json</code> above is converted from microsoft/vscode-markdown-tm-grammar
+(<a href="https://github.com/microsoft/vscode-markdown-tm-grammar">https://github.com/microsoft/vscode-markdown-tm-grammar</a>, commit a8545b220dc2cb109835571ba3458ff138e97361,
+as stated at the top of the file)</li>
+<li>License: MIT — see <a href="vscode-markdown-tm-grammar-LICENSE.txt"><code>vscode-markdown-tm-grammar-LICENSE.txt</code></a> (Copyright (c) Microsoft 2018)</li>
+<li>License text: <a href="https://raw.githubusercontent.com/microsoft/vscode-markdown-tm-grammar/a8545b220dc2cb109835571ba3458ff138e97361/LICENSE.txt">https://raw.githubusercontent.com/microsoft/vscode-markdown-tm-grammar/a8545b220dc2cb109835571ba3458ff138e97361/LICENSE.txt</a>,
+retrieved 2026-10-06, unmodified</li>
+</ul>
+<h2 id="syntax-highlighting-color-scheme">Syntax highlighting color scheme</h2>
+<h3 id="github-theme-scope-table-primer-github-vscode-theme">GitHub theme scope table (primer/github-vscode-theme)</h3>
+<ul>
+<li>Version: commit f7a67d67fc2302a0ec36ddfb7bdd57142f4575e8 (<a href="https://github.com/primer/github-vscode-theme">https://github.com/primer/github-vscode-theme</a>)</li>
+<li>License: MIT — see <a href="github-vscode-theme-LICENSE.txt"><code>github-vscode-theme-LICENSE.txt</code></a> (Copyright (c) 2020 Primer)</li>
+<li>Shipped as: a subset of the <code>scope</code> groups of the <code>tokenColors</code> in <code>src/theme.js</code>, in their original order (some
+groups merged; the rules for <code>carriage-return</code>, <code>markup.underline</code>/<code>markup.strikethrough</code>,
+<code>markup.ignored</code>/<code>markup.untracked</code> and <code>brackethighlighter.*</code> are left out), written as <code>THEME_RULES</code> in
+<code>src/services/textmate/scope-colors.ts</code> and bundled into the application. The color values are not
+included; the colors come from Plotdown's own <code>--syn-*</code> tokens.</li>
+<li>Source: <a href="https://github.com/primer/github-vscode-theme/blob/f7a67d67fc2302a0ec36ddfb7bdd57142f4575e8/src/theme.js">https://github.com/primer/github-vscode-theme/blob/f7a67d67fc2302a0ec36ddfb7bdd57142f4575e8/src/theme.js</a></li>
+<li>License text: <a href="https://raw.githubusercontent.com/primer/github-vscode-theme/f7a67d67fc2302a0ec36ddfb7bdd57142f4575e8/LICENSE">https://raw.githubusercontent.com/primer/github-vscode-theme/f7a67d67fc2302a0ec36ddfb7bdd57142f4575e8/LICENSE</a>,
+retrieved 2026-11-22, unmodified</li>
+</ul>
+<h2 id="icons">Icons</h2>
+<h3 id="github-alert-icons-primer-octicons">GitHub alert icons (primer/octicons)</h3>
+<ul>
+<li>Version: @primer/octicons 19.11.0 (<a href="https://github.com/primer/octicons">https://github.com/primer/octicons</a>)</li>
+<li>License: MIT — see <a href="octicons-LICENSE.txt"><code>octicons-LICENSE.txt</code></a> (Copyright (c) 2024 GitHub Inc.)</li>
+<li>Shipped as: the <code>&lt;path&gt;</code> of the five 16px alert icons — <code>info</code> (Note), <code>light-bulb</code> (Tip), <code>report</code>
+(Important), <code>alert</code> (Warning) and <code>stop</code> (Caution) — copied unmodified into <code>src/markdown/alert-kinds.ts</code>
+and bundled into the application. No Octicons package is installed.</li>
+<li>Source: <a href="https://github.com/primer/octicons/tree/v19.11.0/icons">https://github.com/primer/octicons/tree/v19.11.0/icons</a></li>
+<li>License text: <a href="https://raw.githubusercontent.com/primer/octicons/v19.11.0/LICENSE">https://raw.githubusercontent.com/primer/octicons/v19.11.0/LICENSE</a>,
+retrieved 2026-11-22, unmodified</li>
+</ul>
+<h3 id="dialog-icons-feathericons-feather">Dialog icons (feathericons/feather)</h3>
+<ul>
+<li>Version: feather-icons 4.29.2 (<a href="https://github.com/feathericons/feather">https://github.com/feathericons/feather</a>)</li>
+<li>License: MIT — see <a href="feather-LICENSE.txt"><code>feather-LICENSE.txt</code></a> (Copyright (c) 2013-2023 Cole Bemis)</li>
+<li>Shipped as: the shapes of three 24px icons — <code>alert-triangle</code> (error dialog), <code>x</code> (close buttons of the image
+dialogs) and <code>chevron-down</code> (list select) — copied unmodified into
+<code>src/components/workspace/overlays/ErrorDialog.tsx</code>, <code>src/components/workspace/overlays/ImageLinkManagerDialog.tsx</code>,
+<code>src/components/workspace/overlays/TidyImagesDialog.tsx</code> and <code>src/components/dialogs/ListSelect.tsx</code>
+and bundled into the application. No Feather package is installed.</li>
+<li>Source: <a href="https://github.com/feathericons/feather/tree/v4.29.2/icons">https://github.com/feathericons/feather/tree/v4.29.2/icons</a></li>
+<li>License text: <a href="https://raw.githubusercontent.com/feathericons/feather/v4.29.2/LICENSE">https://raw.githubusercontent.com/feathericons/feather/v4.29.2/LICENSE</a>,
+retrieved 2026-11-22, unmodified</li>
+</ul>
+<h3 id="reset-icon-lucide-icons-lucide">Reset icon (lucide-icons/lucide)</h3>
+<ul>
+<li>Version: lucide 0.226.0 (<a href="https://github.com/lucide-icons/lucide">https://github.com/lucide-icons/lucide</a>)</li>
+<li>License: ISC — see <a href="lucide-LICENSE.txt"><code>lucide-LICENSE.txt</code></a> (Copyright (c) for portions of Lucide are held by Cole Bemis
+2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.)</li>
+<li>Shipped as: the shape of the 24px <code>rotate-ccw</code> icon (reset buttons in Settings) copied unmodified into
+<code>src/components/dialogs/settings/DiagramSection.tsx</code>, <code>src/components/dialogs/settings/ExportSection.tsx</code>
+and <code>src/components/dialogs/settings/FontSection.tsx</code> and bundled into the application. No Lucide package is installed.</li>
+<li>Source: <a href="https://github.com/lucide-icons/lucide/blob/v0.226.0/icons/rotate-ccw.svg">https://github.com/lucide-icons/lucide/blob/v0.226.0/icons/rotate-ccw.svg</a></li>
+<li>License text: <a href="https://raw.githubusercontent.com/lucide-icons/lucide/v0.226.0/LICENSE">https://raw.githubusercontent.com/lucide-icons/lucide/v0.226.0/LICENSE</a>,
+retrieved 2026-11-22, unmodified</li>
+</ul>
+<h2 id="npm-dependencies">npm dependencies</h2>
+<p>The application ships the npm packages that its bundles contain and those in the <code>node_modules</code> of
+its <code>app.asar</code>.</p>
+<ul>
+<li><a href="NPM-DEPENDENCIES.csv"><code>NPM-DEPENDENCIES.csv</code></a> — the index: name@version, license, the license used (when there is a
+choice) and repository of each of those packages (the application package itself is excluded).</li>
+<li><a href="NPM-LICENSES.txt"><code>NPM-LICENSES.txt</code></a> — the texts: the same list with each package's own license file appended, so
+the MIT / BSD / ISC / Apache copyright notices ship with the application as those licenses require.</li>
+<li><a href="EMBEDDED-COMPONENTS.csv"><code>EMBEDDED-COMPONENTS.csv</code></a> — the index of the components inside the shipped files, with the file
+each one is in: the packages baked into mermaid's bundle, the Go modules, Go itself and the other
+components inside <code>@terrastruct/d2</code>, the Graphviz build inside <code>plantuml.jar</code>, the libraries in the
+Windows build of Graphviz that are not under the GNU LGPL, and Mantle and ReactiveObjC in Electron
+for macOS.</li>
+<li><a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a> — their texts, with the copyright lines taken from the shipped files when
+a license file has none.</li>
+</ul>
+<p>A few packages carry no license file of their own. For those the text is taken from
+<code>npm-texts/</code>, copied unmodified from the upstream repository at the commit the package was
+published from (its npm <code>gitHead</code>), retrieved 2026-10-03:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Package</th>
+<th>License</th>
+<th>Text</th>
+<th>Retrieved from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@terrastruct/d2@0.1.33</code></td>
+<td>MPL-2.0</td>
+<td><a href="npm-texts/terrastruct-d2.txt"><code>npm-texts/terrastruct-d2.txt</code></a></td>
+<td><a href="https://raw.githubusercontent.com/terrastruct/d2/581c91096b62d644fb5168313142c836b7e68e74/LICENSE.txt">https://raw.githubusercontent.com/terrastruct/d2/581c91096b62d644fb5168313142c836b7e68e74/LICENSE.txt</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>@terrastruct/d2 is distributed under the Mozilla Public License 2.0, not under the Plotdown license
+terms. Plotdown bundles the browser build of the npm package
+(<a href="https://registry.npmjs.org/@terrastruct/d2/-/d2-0.1.33.tgz">https://registry.npmjs.org/@terrastruct/d2/-/d2-0.1.33.tgz</a>) without changing its code. Its source
+code is available from the upstream repository (<a href="https://github.com/terrastruct/d2">https://github.com/terrastruct/d2</a>). According to the
+Go build info in
+<code>d2.wasm</code>, upstream built the Wasm binary from commit 581c91096b62d644fb5168313142c836b7e68e74
+(<a href="https://github.com/terrastruct/d2/tree/581c91096b62d644fb5168313142c836b7e68e74">https://github.com/terrastruct/d2/tree/581c91096b62d644fb5168313142c836b7e68e74</a>) with uncommitted
+local changes (<code>vcs.modified=true</code>).</p>
+<p><code>lazy-val@1.0.5</code> (MIT, a dependency of <code>electron-updater</code>) ships no license text, and its upstream
+repository (<a href="https://github.com/develar/lazy-val">https://github.com/develar/lazy-val</a>, checked 2026-11-08 at
+<code>b69ad4119f1b19bdab13c61ee2fcc88d46b89071</code>) has none either; its <code>package.json</code> declares <code>MIT</code> with
+the author Vladimir Krivosheev. <a href="npm-texts/lazy-val.txt"><code>npm-texts/lazy-val.txt</code></a> is the standard MIT License text
+(<a href="https://opensource.org/license/mit">https://opensource.org/license/mit</a>) with that author as the copyright holder.</p>
+<p><code>dompurify</code> is offered under (MPL-2.0 OR Apache-2.0); Plotdown uses it under the Apache License 2.0.
+Its <code>LICENSE</code> file is the bare Apache text without a copyright line (<code>LICENSE-MPL</code> holds the MPL
+text), so <a href="NPM-LICENSES.txt"><code>NPM-LICENSES.txt</code></a> adds the copyright notice from the package's own license banner (<code>dist/purify.es.mjs</code>: &quot;(c) Cure53 and other
+contributors&quot;) and the chosen license in front of that text. Neither the package nor the upstream
+repository ships a NOTICE file.</p>
+<p><code>elkjs</code> (a dependency of <code>mermaid</code>) is offered under (EPL-2.0 OR GPL-3.0-or-later); Plotdown uses it
+under the Eclipse Public License 2.0. Its license file is the bare EPL text without a copyright line,
+so <a href="NPM-LICENSES.txt"><code>NPM-LICENSES.txt</code></a> adds the copyright notices from the package's own license banners (<code>lib/elk-api.js</code>,
+<code>lib/elk.bundled.js</code>: &quot;Copyright (c) 2017 / 2021 Kiel University and others.&quot;), the chosen license
+and the source code location (<a href="https://github.com/kieler/elkjs">https://github.com/kieler/elkjs</a>) in front of that text.</p>
+
+      <h2 id="license-files">License files</h2>
+      <ul class="file-list">
+        <li><a href="EMBEDDED-COMPONENTS.csv"><code>EMBEDDED-COMPONENTS.csv</code></a></li>
+        <li><a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a></li>
+        <li><a href="Graphviz-LICENSE.txt"><code>Graphviz-LICENSE.txt</code></a></li>
+        <li><a href="JRE-LICENSE.txt"><code>JRE-LICENSE.txt</code></a></li>
+        <li><a href="KaTeX-Fonts-OFL.txt"><code>KaTeX-Fonts-OFL.txt</code></a></li>
+        <li><a href="NPM-DEPENDENCIES.csv"><code>NPM-DEPENDENCIES.csv</code></a></li>
+        <li><a href="NPM-LICENSES.txt"><code>NPM-LICENSES.txt</code></a></li>
+        <li><a href="PlantUML-LICENSE.txt"><code>PlantUML-LICENSE.txt</code></a></li>
+        <li><a href="d2-vscode-LICENSE.txt"><code>d2-vscode-LICENSE.txt</code></a></li>
+        <li><a href="dot_libs/GPL-2.0-only.txt"><code>dot_libs/GPL-2.0-only.txt</code></a></li>
+        <li><a href="dot_libs/GPL-2.0-or-later.txt"><code>dot_libs/GPL-2.0-or-later.txt</code></a></li>
+        <li><a href="dot_libs/GPL-3.0-or-later.txt"><code>dot_libs/GPL-3.0-or-later.txt</code></a></li>
+        <li><a href="dot_libs/LGPL-2.0-or-later.txt"><code>dot_libs/LGPL-2.0-or-later.txt</code></a></li>
+        <li><a href="dot_libs/LGPL-2.1-only.txt"><code>dot_libs/LGPL-2.1-only.txt</code></a></li>
+        <li><a href="dot_libs/LGPL-2.1-or-later.txt"><code>dot_libs/LGPL-2.1-or-later.txt</code></a></li>
+        <li><a href="dot_libs/LGPL-3.0-only.txt"><code>dot_libs/LGPL-3.0-only.txt</code></a></li>
+        <li><a href="dot_libs/MPL-1.1.txt"><code>dot_libs/MPL-1.1.txt</code></a></li>
+        <li><a href="dot_libs/MPL-2.0.txt"><code>dot_libs/MPL-2.0.txt</code></a></li>
+        <li><a href="dot_libs/aom.txt"><code>dot_libs/aom.txt</code></a></li>
+        <li><a href="dot_libs/brotli.txt"><code>dot_libs/brotli.txt</code></a></li>
+        <li><a href="dot_libs/dav1d.txt"><code>dot_libs/dav1d.txt</code></a></li>
+        <li><a href="dot_libs/fontconfig.txt"><code>dot_libs/fontconfig.txt</code></a></li>
+        <li><a href="dot_libs/freetype.txt"><code>dot_libs/freetype.txt</code></a></li>
+        <li><a href="dot_libs/gd.txt"><code>dot_libs/gd.txt</code></a></li>
+        <li><a href="dot_libs/graphite2.txt"><code>dot_libs/graphite2.txt</code></a></li>
+        <li><a href="dot_libs/harfbuzz.txt"><code>dot_libs/harfbuzz.txt</code></a></li>
+        <li><a href="dot_libs/jpeg-turbo.txt"><code>dot_libs/jpeg-turbo.txt</code></a></li>
+        <li><a href="dot_libs/libavif.txt"><code>dot_libs/libavif.txt</code></a></li>
+        <li><a href="dot_libs/libpng.txt"><code>dot_libs/libpng.txt</code></a></li>
+        <li><a href="dot_libs/libtiff.txt"><code>dot_libs/libtiff.txt</code></a></li>
+        <li><a href="dot_libs/libvmaf.txt"><code>dot_libs/libvmaf.txt</code></a></li>
+        <li><a href="dot_libs/libx11.txt"><code>dot_libs/libx11.txt</code></a></li>
+        <li><a href="dot_libs/libxau.txt"><code>dot_libs/libxau.txt</code></a></li>
+        <li><a href="dot_libs/libxcb.txt"><code>dot_libs/libxcb.txt</code></a></li>
+        <li><a href="dot_libs/libxdmcp.txt"><code>dot_libs/libxdmcp.txt</code></a></li>
+        <li><a href="dot_libs/libxext.txt"><code>dot_libs/libxext.txt</code></a></li>
+        <li><a href="dot_libs/libxrender.txt"><code>dot_libs/libxrender.txt</code></a></li>
+        <li><a href="dot_libs/pcre2.txt"><code>dot_libs/pcre2.txt</code></a></li>
+        <li><a href="dot_libs/pixman.txt"><code>dot_libs/pixman.txt</code></a></li>
+        <li><a href="dot_libs/webp.txt"><code>dot_libs/webp.txt</code></a></li>
+        <li><a href="dot_libs/xz.txt"><code>dot_libs/xz.txt</code></a></li>
+        <li><a href="dot_libs/zstd.txt"><code>dot_libs/zstd.txt</code></a></li>
+        <li><a href="elkjs-LICENSE.txt"><code>elkjs-LICENSE.txt</code></a></li>
+        <li><a href="feather-LICENSE.txt"><code>feather-LICENSE.txt</code></a></li>
+        <li><a href="github-vscode-theme-LICENSE.txt"><code>github-vscode-theme-LICENSE.txt</code></a></li>
+        <li><a href="lucide-LICENSE.txt"><code>lucide-LICENSE.txt</code></a></li>
+        <li><a href="npm-texts/lazy-val.txt"><code>npm-texts/lazy-val.txt</code></a></li>
+        <li><a href="npm-texts/terrastruct-d2.txt"><code>npm-texts/terrastruct-d2.txt</code></a></li>
+        <li><a href="octicons-LICENSE.txt"><code>octicons-LICENSE.txt</code></a></li>
+        <li><a href="texts/fastdom.txt"><code>texts/fastdom.txt</code></a></li>
+        <li><a href="texts/go-github.com-PuerkitoBio-goquery-v1.10.0.txt"><code>texts/go-github.com-PuerkitoBio-goquery-v1.10.0.txt</code></a></li>
+        <li><a href="texts/go-github.com-alecthomas-chroma-v2-v2.14.0.txt"><code>texts/go-github.com-alecthomas-chroma-v2-v2.14.0.txt</code></a></li>
+        <li><a href="texts/go-github.com-andybalholm-brotli-v1.2.0.txt"><code>texts/go-github.com-andybalholm-brotli-v1.2.0.txt</code></a></li>
+        <li><a href="texts/go-github.com-andybalholm-cascadia-v1.3.2.txt"><code>texts/go-github.com-andybalholm-cascadia-v1.3.2.txt</code></a></li>
+        <li><a href="texts/go-github.com-dlclark-regexp2-v1.11.4.txt"><code>texts/go-github.com-dlclark-regexp2-v1.11.4.txt</code></a></li>
+        <li><a href="texts/go-github.com-golang-freetype-v0.0.0-20170609003504-e2365dfdc4a0.txt"><code>texts/go-github.com-golang-freetype-v0.0.0-20170609003504-e2365dfdc4a0.txt</code></a></li>
+        <li><a href="texts/go-github.com-lucasb-eyer-go-colorful-v1.2.0.txt"><code>texts/go-github.com-lucasb-eyer-go-colorful-v1.2.0.txt</code></a></li>
+        <li><a href="texts/go-github.com-mazznoer-csscolorparser-v0.1.5.txt"><code>texts/go-github.com-mazznoer-csscolorparser-v0.1.5.txt</code></a></li>
+        <li><a href="texts/go-github.com-rivo-uniseg-v0.4.7.txt"><code>texts/go-github.com-rivo-uniseg-v0.4.7.txt</code></a></li>
+        <li><a href="texts/go-github.com-yuin-goldmark-v1.7.4.txt"><code>texts/go-github.com-yuin-goldmark-v1.7.4.txt</code></a></li>
+        <li><a href="texts/go-golang.org-x-exp-v0.0.0-20240909161429-701f63a606c0.txt"><code>texts/go-golang.org-x-exp-v0.0.0-20240909161429-701f63a606c0.txt</code></a></li>
+        <li><a href="texts/go-golang.org-x-image-v0.20.0.txt"><code>texts/go-golang.org-x-image-v0.20.0.txt</code></a></li>
+        <li><a href="texts/go-golang.org-x-net-v0.35.0.txt"><code>texts/go-golang.org-x-net-v0.35.0.txt</code></a></li>
+        <li><a href="texts/go-golang.org-x-text-v0.22.0.txt"><code>texts/go-golang.org-x-text-v0.22.0.txt</code></a></li>
+        <li><a href="texts/go-golang.org-x-xerrors-v0.0.0-20240903120638-7835f813f4da.txt"><code>texts/go-golang.org-x-xerrors-v0.0.0-20240903120638-7835f813f4da.txt</code></a></li>
+        <li><a href="texts/go-oss.terrastruct.com-util-go-v0.0.0-20250213174338-243d8661088a.txt"><code>texts/go-oss.terrastruct.com-util-go-v0.0.0-20250213174338-243d8661088a.txt</code></a></li>
+        <li><a href="texts/npm-chevrotain-allstar-0.5.0.txt"><code>texts/npm-chevrotain-allstar-0.5.0.txt</code></a></li>
+        <li><a href="texts/npm-dagre-0.8.5.txt"><code>texts/npm-dagre-0.8.5.txt</code></a></li>
+        <li><a href="texts/npm-graphlib-2.1.8.txt"><code>texts/npm-graphlib-2.1.8.txt</code></a></li>
+        <li><a href="texts/npm-js-yaml-4.3.2.txt"><code>texts/npm-js-yaml-4.3.2.txt</code></a></li>
+        <li><a href="texts/npm-langium-4.4.0.txt"><code>texts/npm-langium-4.4.0.txt</code></a></li>
+        <li><a href="texts/npm-lodash-4.17.15.txt"><code>texts/npm-lodash-4.17.15.txt</code></a></li>
+        <li><a href="texts/npm-lodash-es-4.18.1.txt"><code>texts/npm-lodash-es-4.18.1.txt</code></a></li>
+        <li><a href="texts/npm-path-browserify-1.0.1.txt"><code>texts/npm-path-browserify-1.0.1.txt</code></a></li>
+        <li><a href="texts/npm-vscode-jsonrpc-9.0.3.txt"><code>texts/npm-vscode-jsonrpc-9.0.3.txt</code></a></li>
+        <li><a href="texts/npm-vscode-languageserver-protocol-3.18.4.txt"><code>texts/npm-vscode-languageserver-protocol-3.18.4.txt</code></a></li>
+        <li><a href="texts/npm-vscode-languageserver-textdocument-1.0.15.txt"><code>texts/npm-vscode-languageserver-textdocument-1.0.15.txt</code></a></li>
+        <li><a href="texts/npm-vscode-languageserver-types-3.18.4.txt"><code>texts/npm-vscode-languageserver-types-3.18.4.txt</code></a></li>
+        <li><a href="texts/npm-vscode-uri-3.1.0.txt"><code>texts/npm-vscode-uri-3.1.0.txt</code></a></li>
+        <li><a href="texts/npm-web-worker-1.2.0.txt"><code>texts/npm-web-worker-1.2.0.txt</code></a></li>
+        <li><a href="texts/url-Mantle-Mantle-2a8e2123a3931038179ee06105c9e6ec336b12ea-LICENSE.txt"><code>texts/url-Mantle-Mantle-2a8e2123a3931038179ee06105c9e6ec336b12ea-LICENSE.txt</code></a></li>
+        <li><a href="texts/url-PCRE2Project-pcre2-pcre2-10.43-LICENCE.txt"><code>texts/url-PCRE2Project-pcre2-pcre2-10.43-LICENCE.txt</code></a></li>
+        <li><a href="texts/url-ReactiveCocoa-ReactiveObjC-74ab5baccc6f7202c8ac69a8d1e152c29dc1ea76-LICENSE.txt"><code>texts/url-ReactiveCocoa-ReactiveObjC-74ab5baccc6f7202c8ac69a8d1e152c29dc1ea76-LICENSE.txt</code></a></li>
+        <li><a href="texts/url-adobe-fonts-source-code-pro-2.038R-ro-1.058R-it-1.018R-VAR-LICENSE.txt"><code>texts/url-adobe-fonts-source-code-pro-2.038R-ro-1.058R-it-1.018R-VAR-LICENSE.txt</code></a></li>
+        <li><a href="texts/url-adobe-fonts-source-sans-2.045R-ro-1.095R-it-LICENSE.txt"><code>texts/url-adobe-fonts-source-sans-2.045R-ro-1.095R-it-LICENSE.txt</code></a></li>
+        <li><a href="texts/url-faiface-pixel-master-LICENSE.txt"><code>texts/url-faiface-pixel-master-LICENSE.txt</code></a></li>
+        <li><a href="texts/url-golang-go-go1.24.6-LICENSE.txt"><code>texts/url-golang-go-go1.24.6-LICENSE.txt</code></a></li>
+        <li><a href="texts/url-googlefonts-fuzzy-bubbles-master-OFL.txt"><code>texts/url-googlefonts-fuzzy-bubbles-master-OFL.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-brotli-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-brotli-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-bzip2-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-bzip2-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-expat-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-expat-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-fontconfig-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-fontconfig-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-freetype-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-freetype-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-harfbuzz-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-harfbuzz-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-libffi-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-libffi-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-libgd-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-libgd-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-libjpeg-turbo-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-libjpeg-turbo-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-liblzma-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-liblzma-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-libpng-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-libpng-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-libwebp-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-libwebp-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-pixman-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-pixman-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-tcl-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-tcl-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-tiff-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-tiff-copyright.txt</code></a></li>
+        <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-zlib-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-zlib-copyright.txt</code></a></li>
+        <li><a href="texts/url-mathjax-MathJax-src-3.2.2-LICENSE.txt"><code>texts/url-mathjax-MathJax-src-3.2.2-LICENSE.txt</code></a></li>
+        <li><a href="texts/url-mhchem-mhchemParser-master-LICENSE.txt"><code>texts/url-mhchem-mhchemParser-master-LICENSE.txt</code></a></li>
+        <li><a href="texts/url-rough-stuff-rough-master-LICENSE.txt"><code>texts/url-rough-stuff-rough-master-LICENSE.txt</code></a></li>
+        <li><a href="texts/url-sindresorhus-github-markdown-css-main-license.txt"><code>texts/url-sindresorhus-github-markdown-css-main-license.txt</code></a></li>
+        <li><a href="tree-sitter-java-orchard-LICENSE.txt"><code>tree-sitter-java-orchard-LICENSE.txt</code></a></li>
+        <li><a href="vscode-markdown-tm-grammar-LICENSE.txt"><code>vscode-markdown-tm-grammar-LICENSE.txt</code></a></li>
+        <li><a href="vscode-mermaid-syntax-highlight-LICENSE.txt"><code>vscode-mermaid-syntax-highlight-LICENSE.txt</code></a></li>
+        <li><a href="vscode-plantuml-LICENSE.txt"><code>vscode-plantuml-LICENSE.txt</code></a></li>
+      </ul>
+    </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav aria-label="Footer">
+      <a href="/privacy/">Privacy</a>
+      <a href="/alpha-terms/">Terms</a>
+      <a href="/licenses/" aria-current="page">Licenses</a>
+      <a href="/source/">Source</a>
+      <a href="/#support">Support</a>
+    </nav>
+    <p>© 2026 JS Software Studio</p>
+    <p>Microsoft, Windows and Microsoft Store are trademarks of the Microsoft group of companies.</p>
+  </div>
+</footer>
+</body>
+</html>

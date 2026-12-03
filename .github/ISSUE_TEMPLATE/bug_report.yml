@@ -1,0 +1,88 @@
+name: Bug Report
+description: Something in Plotdown is broken or not working as expected
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+        Please fill in as much detail as possible so we can diagnose the issue quickly.
+        You can write in English or Japanese.
+
+        Issues are public. Do not paste private documents, file paths or other personal information.
+        If the report needs logs or the diagnostic file, choose **Help → Contact Developer…** in Plotdown
+        and send them by email to support@plotdown.app instead.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Describe the issue clearly and concisely. Include any error message you saw.
+      placeholder: "e.g. A Mermaid diagram stops updating after I edit a line, and…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Provide the exact steps to reproduce the problem.
+      placeholder: |
+        1. Open a Markdown file
+        2. Insert a Mermaid diagram
+        3. Edit a line of the diagram
+        4. …
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: What should have happened instead?
+    validations:
+      required: true
+
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version
+      description: "Settings → System → About (Windows specifications)"
+      placeholder: "e.g. Windows 11 Pro 24H2"
+    validations:
+      required: true
+
+  - type: input
+    id: plotdown-version
+    attributes:
+      label: Plotdown version
+      description: "Help → About Plotdown"
+      placeholder: "e.g. 0.3.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Paste or drag screenshots here, if they help to show the problem.
+    validations:
+      required: false
+
+  - type: textarea
+    id: markdown-sample
+    attributes:
+      label: Markdown sample
+      description: If the issue involves a specific part of a document (a diagram, a table, math, …), paste a small sample that shows it.
+      render: markdown
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: duplicate-check
+    attributes:
+      label: Duplicate check
+      options:
+        - label: I searched existing issues and confirmed this has not been reported yet.
+          required: true

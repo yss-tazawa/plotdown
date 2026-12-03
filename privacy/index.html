@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Plotdown</title>
+<meta name="description" content="What information Plotdown and JS Software Studio handle, and why.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plotdown">
+<meta property="og:title" content="Privacy Policy — Plotdown">
+<meta property="og:description" content="What information Plotdown and JS Software Studio handle, and why.">
+<meta property="og:image" content="https://plotdown.app/assets/og-image.png">
+<meta property="og:url" content="https://plotdown.app/privacy/">
+<link rel="canonical" href="https://plotdown.app/privacy/">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/assets/icon-64.png" width="32" height="32" alt=""><span>Plotdown</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/#features">Features</a>
+      <a href="/#get">Get Plotdown</a>
+      <a href="/#alpha">About the alpha</a>
+      <a href="/#support">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+    <article class="prose">
+<h1 id="plotdown-privacy-policy">Plotdown Privacy Policy</h1>
+<p>Last updated: December 3, 2026</p>
+<p>This policy explains what information Plotdown (the &quot;Software&quot;) and JS Software Studio (&quot;we&quot;, &quot;us&quot;) handle, and why. It applies to the alpha version of Plotdown.</p>
+<h2 id="the-short-version">The short version</h2>
+<ul>
+<li>Your documents stay on your device. The Software never sends them to us.</li>
+<li>There are no accounts, no analytics, no advertising and no tracking.</li>
+<li>The Software connects to our server to check its license. That request contains no information about you, but our server necessarily sees your IP address.</li>
+<li>If you email us for support, we receive what you choose to send.</li>
+</ul>
+<h2 id="1-information-the-software-sends">1. Information the Software sends</h2>
+<h3 id="license-check">License check</h3>
+<p>To check whether the alpha is still running, the Software sends a request to our license server at plotdown.app shortly after it starts, about once a day while it is running, and shortly after your device wakes from sleep. If a request fails, it tries again later. The request contains only:</p>
+<ul>
+<li>a random number generated for that request,</li>
+<li>identifiers of the signing keys built into the Software, and</li>
+<li>the version number of the Software.</li>
+</ul>
+<p>It does not contain your name, email address, device identifiers, file names or document contents. Like any internet request, it also reveals your IP address and standard technical information (such as the HTTP user agent) to our server and to our hosting provider, Cloudflare. We use this only to answer the request and to protect the server from abuse. We do not use it to identify you, and we do not keep our own records of IP addresses. Cloudflare may keep short-term logs for security and operations under its own privacy policy (<a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a>).</p>
+<h3 id="update-check">Update check</h3>
+<p>The Microsoft Store version of the Software receives updates through the Microsoft Store. Microsoft's handling of that information is governed by the Microsoft Privacy Statement.</p>
+<p>Versions downloaded from plotdown.app check for updates by sending their version number and their license certificate to our server at plotdown.app, and download updates from GitHub. The download request carries the same certificate. During the alpha, the license certificate contains no information about you. GitHub handles the download under its own privacy statement.</p>
+<p>The Software asks your permission before it checks for updates automatically, and you can turn automatic checks off in the Software.</p>
+<h3 id="content-your-documents-point-to">Content your documents point to</h3>
+<p>When a document contains an image, video, embedded page or other resource stored on the internet (for example, an image link that starts with <code>http://</code> or <code>https://</code>), the Software loads it from that address, just as a web browser would. The site that hosts it can see your IP address and that the resource was requested. We do not receive this information.</p>
+<h3 id="plantuml-server-you-set-up">PlantUML server you set up</h3>
+<p>By default, PlantUML diagrams are drawn by a PlantUML server built into the Software and running only on your device. If you choose to use an external PlantUML server in the settings, the source text of your diagrams is sent to the server you enter. That server is operated by whoever runs it, not by us.</p>
+<h3 id="spell-checking">Spell checking</h3>
+<p>Spell checking is off by default. If you turn it on, the Software on Windows downloads a spelling dictionary from Google's servers the first time, as Chromium-based apps do. The request asks only for the dictionary file for a language; it does not contain your documents. Google can see your IP address and processes the request under its own privacy policy. On macOS, the spell checker built into macOS is used and nothing is downloaded.</p>
+<h3 id="links-you-open">Links you open</h3>
+<p>When you click a link in a document, it opens in your web browser or other default app. What happens after that is governed by that app and the site you visit.</p>
+<h2 id="2-information-you-send-us">2. Information you send us</h2>
+<p>If you contact us at support@plotdown.app, we receive your email address, your message and anything you attach.</p>
+<p>The Software's <strong>Contact Developer</strong> feature helps you write such an email. It never sends anything by itself: it prepares a diagnostic file on your desktop and opens your own email app, and you decide whether to attach the file and send the email. The diagnostic file contains the Software's logs, your settings, recent crash reports of the Software (on macOS), a summary of open windows, technical information about your device (operating system, display, memory, graphics) and the description you typed. It does not include the contents of your documents. However, the logs, the window summary and your settings can contain file names, folder paths and the address of an external PlantUML server if you set one up. You can review the contents and remove anything before sending.</p>
+<p>We use this information only to answer you and to fix problems in the Software. We keep it only as long as needed for that, and you can ask us to delete it at any time. Our email is handled by our email providers (Cloudflare Email Routing and Google Gmail), which process it under their own privacy policies.</p>
+<h2 id="3-information-stored-on-your-device">3. Information stored on your device</h2>
+<p>The Software stores its settings, the list of windows and tabs to restore, update-check preferences, license records and logs on your device. This information stays on your device; we cannot see it. Uninstalling the Microsoft Store version of the Software normally removes it, except files you saved elsewhere, such as diagnostic files on your desktop.</p>
+<h2 id="4-sharing">4. Sharing</h2>
+<p>We do not sell or rent personal information, and we do not share it with anyone except the service providers named in this policy (Cloudflare, Google, GitHub and Microsoft), when required by law, or to protect our rights or the safety of others.</p>
+<p>These providers may process information in countries other than the one where you live, including Japan and the United States.</p>
+<h2 id="5-security">5. Security</h2>
+<p>We use encrypted connections (HTTPS) between the Software and our server, keep support emails in an access-restricted email account, and limit access to that information to ourselves.</p>
+<h2 id="6-children">6. Children</h2>
+<p>The Software is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
+<h2 id="7-your-choices-and-rights">7. Your choices and rights</h2>
+<ul>
+<li>You can turn off automatic update checks in the Software.</li>
+<li>You can use the built-in PlantUML server instead of an external one.</li>
+<li>You can ask us what personal information we hold about you (in practice, only support emails), and ask us to correct or delete it, by writing to support@plotdown.app.</li>
+</ul>
+<p>Depending on where you live, you may have additional rights under local law. We will respond to requests as those laws require.</p>
+<h2 id="8-if-you-are-in-the-eea-the-uk-or-switzerland">8. If you are in the EEA, the UK or Switzerland</h2>
+<p>JS Software Studio is the controller of the personal information described in this policy. We process your IP address during license checks and update checks on the basis of our legitimate interests in providing the alpha and protecting our server, and we process support emails in order to answer your request.</p>
+<p>You have the right to access, correct or delete your personal information, to restrict or object to its processing, and to receive it in a portable format. To exercise these rights, write to support@plotdown.app. You also have the right to lodge a complaint with the data protection authority where you live or work.</p>
+<p>Your information may be processed in Japan, which the European Commission and the UK recognize as providing adequate protection (Switzerland has not made such a finding), and in the United States by our service providers under the EU-U.S. Data Privacy Framework (including its UK Extension), the Swiss-U.S. Data Privacy Framework or other safeguards they provide.</p>
+<h2 id="9-changes-to-this-policy">9. Changes to this policy</h2>
+<p>If we change this policy, we will post the new version on plotdown.app with a new &quot;Last updated&quot; date. If a change affects what the Software sends, we will describe it in the release notes of the version that makes the change.</p>
+<h2 id="contact">Contact</h2>
+<p>JS Software Studio<br>
+Postal address: available on request by email<br>
+Email: <a href="mailto:support@plotdown.app">support@plotdown.app</a></p>
+    </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav aria-label="Footer">
+      <a href="/privacy/" aria-current="page">Privacy</a>
+      <a href="/alpha-terms/">Terms</a>
+      <a href="/licenses/">Licenses</a>
+      <a href="/source/">Source</a>
+      <a href="/#support">Support</a>
+    </nav>
+    <p>© 2026 JS Software Studio</p>
+    <p>Microsoft, Windows and Microsoft Store are trademarks of the Microsoft group of companies.</p>
+  </div>
+</footer>
+</body>
+</html>
