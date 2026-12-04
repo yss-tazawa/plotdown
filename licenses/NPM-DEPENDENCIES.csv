@@ -115,6 +115,7 @@
 "electron-updater@6.8.11","MIT","MIT","https://github.com/electron-userland/electron-builder"
 "elkjs@0.12.1","EPL-2.0 OR GPL-3.0-or-later","EPL-2.0","https://github.com/kieler/elkjs"
 "entities@4.5.0","BSD-2-Clause","BSD-2-Clause","https://github.com/fb55/entities"
+"entities@7.0.1","BSD-2-Clause","BSD-2-Clause","https://github.com/fb55/entities"
 "entities@8.0.0","BSD-2-Clause","BSD-2-Clause","https://github.com/fb55/entities"
 "es-toolkit@1.53.2","MIT","MIT","https://github.com/toss/es-toolkit"
 "escape-string-regexp@5.0.0","MIT","MIT","https://github.com/sindresorhus/escape-string-regexp"
