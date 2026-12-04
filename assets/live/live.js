@@ -1,7 +1,7 @@
 /**
  * live.js — トップの最上部の「動く画面」。class="pdl" の要素の中に、文書のウィンドウとポップアウトを作成して動作させる。
  *
- * 使い方: <div class="pdl" data-figure="c2"></div> を配置し、live.css・figures.js（図のデータ）・このファイルの順番に読み込む。
+ * 使い方: <div class="pdl" data-figure="c3"></div> を配置し、live.css・figures.js（図のデータ）・このファイルの順番に読み込む。
  *   data-figure は図の色の案（c1・c2・c3。make-live-figures.mjs の VARIANTS）。PlotdownLive.setFigure(要素, 案) で切り替える。
  * 動作の順番（製品の動作と同じ順番。ポップアウトを開いている間、製品の文書は編集できない）:
  *   1. 文書に `## ` と見出しの文字を入力する（`## ` の後の空白で見出しになる）。Enter の後に 1 文を入力する（`**` で囲むと太字になる）
@@ -156,7 +156,7 @@
     };
     const showFigure = (at) => {
       shown = at;
-      const name = FIG.colors[root.dataset.figure] ? root.dataset.figure : "c2";
+      const name = FIG.colors[root.dataset.figure] ? root.dataset.figure : "c3";
       const key = `${name}:${at}`;
       if (!cache.has(key)) cache.set(key, figureSvg(at, name));
       el.fig.innerHTML = cache.get(key);
@@ -232,7 +232,7 @@
     const sync = () => {
       button.setAttribute("aria-pressed", String(paused));
       root.classList.toggle("is-paused", paused);
-      if (paused) stop(); else schedule();
+      if (paused) { stop(); if (root.classList.contains("is-resetting")) { first(); next = 0; } } else schedule();
     };
     button.addEventListener("click", () => { paused = !paused; sync(); });
     reduce.addEventListener("change", () => { paused = reduce.matches; if (paused) finish(); sync(); });

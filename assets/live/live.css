@@ -128,7 +128,7 @@
 .pdl-code .s { color: #032f62; }
 .pdl-cm .pdl-caret { height: 1.25em; margin: 0 -.6px; border-left: 1.2px solid #000; vertical-align: top; animation-duration: 1.2s; }
 
-/* 最初に戻る直前に、文書の内容とポップアウトを薄くする */
+/* 最初に戻る直前に、文書の内容とポップアウトを透明にする */
 .pdl.is-resetting .pdl-doc, .pdl.is-resetting .pdl-pop { opacity: 0; }
 /* 停止している間は、キャレットを点滅させない */
 .pdl.is-paused .pdl-caret { animation: none; }
