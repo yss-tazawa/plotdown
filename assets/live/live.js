@@ -21,7 +21,7 @@
   const HEADING = "Booking flow";
   const SENTENCE = "The diagram shows what happens when an employee **books a room**.";
   /** ポップアウトに最初から表示するコードと、入力する矢印の行（見本の文書 Design.md の Booking flow） */
-  const CODE_HEAD = ["@startuml", "!theme plain", "actor Employee", 'participant "Web app" as Web', 'participant "Booking API" as API', "database Calendar", ""];
+  const CODE_HEAD = ["@startuml", "!theme plain", "actor Employee #D9EFE3", 'participant "Web app" as Web #D3E3FA', 'participant "Booking API" as API #D3E3FA', "database Calendar #F9E3B0", ""];
   const CODE_TAIL = "@enduml";
   const ARROWS = [
     "Employee -> Web : Choose room and time",
@@ -99,7 +99,7 @@
 
   /** PlantUML の 1 行を色付けした HTML にする（製品のソースの表示の GitHub Light の色。Store の写真 1 の色付けと同じ） */
   function highlight(line) {
-    const name = (s) => s.replace(/"[^"]*"|\bas\b|\w+/g, (m) => (m[0] === '"' ? `<span class="s">${m}</span>` : m === "as" ? '<span class="k">as</span>' : `<span class="n">${m}</span>`));
+    const name = (s) => s.replace(/"[^"]*"|\bas\b|#?\w+/g, (m) => (m[0] === '"' ? `<span class="s">${m}</span>` : m === "as" ? '<span class="k">as</span>' : `<span class="n">${m}</span>`));
     let m;
     if (/^@(startuml|enduml)$/.test(line)) return `<span class="k">${line}</span>`;
     if ((m = /^(!theme)( .*)?$/.exec(line))) return `<span class="p">${m[1]}</span>${m[2] ? ` <span class="n">${m[2].slice(1)}</span>` : ""}`;
