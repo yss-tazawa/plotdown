@@ -710,8 +710,8 @@ retrieved 2026-11-22, unmodified</li>
 <li>License: MIT — see <a href="feather-LICENSE.txt"><code>feather-LICENSE.txt</code></a> (Copyright (c) 2013-2023 Cole Bemis)</li>
 <li>Shipped as: the shapes of three 24px icons — <code>alert-triangle</code> (error dialog), <code>x</code> (close buttons of the image
 dialogs) and <code>chevron-down</code> (list select) — copied unmodified into
-<code>src/components/workspace/overlays/ErrorDialog.tsx</code>, <code>src/components/workspace/overlays/ImageLinkManagerDialog.tsx</code>,
-<code>src/components/workspace/overlays/TidyImagesDialog.tsx</code> and <code>src/components/dialogs/ListSelect.tsx</code>
+<code>src/components/workspace/overlays/ErrorDialog.tsx</code>, <code>src/components/workspace/overlays/LinkManagerDialog.tsx</code>
+and <code>src/components/dialogs/ListSelect.tsx</code>
 and bundled into the application. No Feather package is installed.</li>
 <li>Source: <a href="https://github.com/feathericons/feather/tree/v4.29.2/icons">https://github.com/feathericons/feather/tree/v4.29.2/icons</a></li>
 <li>License text: <a href="https://raw.githubusercontent.com/feathericons/feather/v4.29.2/LICENSE">https://raw.githubusercontent.com/feathericons/feather/v4.29.2/LICENSE</a>,
@@ -728,6 +728,20 @@ and <code>src/components/dialogs/settings/FontSection.tsx</code> and bundled int
 <li>Source: <a href="https://github.com/lucide-icons/lucide/blob/v0.226.0/icons/rotate-ccw.svg">https://github.com/lucide-icons/lucide/blob/v0.226.0/icons/rotate-ccw.svg</a></li>
 <li>License text: <a href="https://raw.githubusercontent.com/lucide-icons/lucide/v0.226.0/LICENSE">https://raw.githubusercontent.com/lucide-icons/lucide/v0.226.0/LICENSE</a>,
 retrieved 2026-11-22, unmodified</li>
+</ul>
+<h2 id="rules-ported-from-cmark-gfm-github-cmark-gfm">Rules ported from cmark-gfm (github/cmark-gfm)</h2>
+<ul>
+<li>License: BSD-2-Clause — see <a href="cmark-gfm-LICENSE.txt"><code>cmark-gfm-LICENSE.txt</code></a> (Copyright (c) 2014, John MacFarlane)</li>
+<li>Shipped as: the rules of GFM autolinks (which text becomes a link, and where the link ends) and the
+pairing of <code>~</code> for strikethrough, from <code>extensions/autolink.c</code> and <code>extensions/strikethrough.c</code> of
+cmark-gfm, the Markdown parser of GitHub. The code is not copied: the C functions are rewritten in
+TypeScript as markdown-it rules in <code>src/markdown/rules/autolink.ts</code> and
+<code>src/markdown/rules/strikethrough.ts</code> and bundled into the application. No cmark-gfm package is installed.</li>
+<li>Source: <a href="https://github.com/github/cmark-gfm/tree/master/extensions">https://github.com/github/cmark-gfm/tree/master/extensions</a> (<code>autolink.c</code> as of commit
+7fe8904ee31fa24b772ae565c4908b1394850de6, and <code>strikethrough.c</code>)</li>
+<li>License text: the BSD-2-Clause part at the top of
+<a href="https://raw.githubusercontent.com/github/cmark-gfm/master/COPYING">https://raw.githubusercontent.com/github/cmark-gfm/master/COPYING</a> (up to its first <code>-----</code> line),
+retrieved 2026-12-08, unmodified</li>
 </ul>
 <h2 id="npm-dependencies">npm dependencies</h2>
 <p>The application ships the npm packages that its bundles contain and those in the <code>node_modules</code> of
@@ -800,6 +814,7 @@ and the source code location (<a href="https://github.com/kieler/elkjs">https://
         <li><a href="NPM-DEPENDENCIES.csv"><code>NPM-DEPENDENCIES.csv</code></a></li>
         <li><a href="NPM-LICENSES.txt"><code>NPM-LICENSES.txt</code></a></li>
         <li><a href="PlantUML-LICENSE.txt"><code>PlantUML-LICENSE.txt</code></a></li>
+        <li><a href="cmark-gfm-LICENSE.txt"><code>cmark-gfm-LICENSE.txt</code></a></li>
         <li><a href="d2-vscode-LICENSE.txt"><code>d2-vscode-LICENSE.txt</code></a></li>
         <li><a href="dot_libs/GPL-2.0-only.txt"><code>dot_libs/GPL-2.0-only.txt</code></a></li>
         <li><a href="dot_libs/GPL-2.0-or-later.txt"><code>dot_libs/GPL-2.0-or-later.txt</code></a></li>
