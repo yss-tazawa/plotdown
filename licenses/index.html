@@ -539,11 +539,11 @@ jdk.unsupported, jdk.charsets, jdk.crypto.ec and the modules they require), with
 </ul>
 <h3 id="electron-and-chromium">Electron and Chromium</h3>
 <ul>
-<li>Version: Electron 43.1.1 (Chromium 150.0.7871.114)</li>
+<li>Version: Electron 45.8.2 (Chromium 156.0.8078.159)</li>
 <li>License: MIT — see <code>LICENSE.electron.txt</code> (Copyright (c) Electron contributors, Copyright (c)
 2013-2020 GitHub Inc.); the licenses of Chromium and of the components inside it are listed in
 <code>LICENSES.chromium.html</code></li>
-<li>Source: <a href="https://github.com/electron/electron/tree/v43.1.1">https://github.com/electron/electron/tree/v43.1.1</a></li>
+<li>Source: <a href="https://github.com/electron/electron/tree/v45.8.2">https://github.com/electron/electron/tree/v45.8.2</a></li>
 <li>Shipped as: the application runtime, unmodified except for FFmpeg (see below). The two license
 files ship with the application as Electron provides them (not in this folder).</li>
 </ul>
@@ -551,14 +551,15 @@ files ship with the application as Electron provides them (not in this folder).<
 does not list; they are in <a href="EMBEDDED-COMPONENTS.csv"><code>EMBEDDED-COMPONENTS.csv</code></a> and <a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a>.</p>
 <h3 id="ffmpeg">FFmpeg</h3>
 <ul>
-<li>Version: the FFmpeg build that Electron publishes for Electron 43.1.1
-(<code>ffmpeg-v43.1.1-&lt;platform&gt;-&lt;arch&gt;.zip</code>, which is built without proprietary codecs such as H.264 and AAC), built from
-Chromium's copy of FFmpeg at commit ad41607c61898cf7150e0fb20fe4bbabd44922a3 (version string
-<code>git-2026-05-18-f9a9429269</code>)</li>
+<li>Version: the FFmpeg build that Electron publishes for Electron 45.8.2
+(<code>ffmpeg-v45.8.2-&lt;platform&gt;-&lt;arch&gt;.zip</code>, which is built without proprietary codecs such as H.264 and AAC), built from
+Chromium's copy of FFmpeg at commit 9db86ce5b5b454dfc96c435f9f0723012980c37f (version string
+<code>git-2026-08-25-e5441fe421</code>) with the patches that Electron applies to it (<code>patches/ffmpeg</code> of Electron
+v45.8.2)</li>
 <li>License: GNU Lesser General Public License v2.1 or later (LGPL-2.1-or-later) — see
 <a href="dot_libs/LGPL-2.1-or-later.txt"><code>dot_libs/LGPL-2.1-or-later.txt</code></a></li>
-<li>Source: <a href="https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/ad41607c61898cf7150e0fb20fe4bbabd44922a3">https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/ad41607c61898cf7150e0fb20fe4bbabd44922a3</a></li>
-<li>Corresponding source: available as described in &quot;Source code&quot; above</li>
+<li>Source: <a href="https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/9db86ce5b5b454dfc96c435f9f0723012980c37f">https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/9db86ce5b5b454dfc96c435f9f0723012980c37f</a></li>
+<li>Corresponding source: Chromium's copy and Electron's patches, available as described in &quot;Source code&quot; above</li>
 <li>Shipped as: <code>ffmpeg.dll</code> (Windows) and <code>libffmpeg.dylib</code> (macOS). When the application is packaged,
 this build replaces the FFmpeg library of the Electron runtime.</li>
 </ul>
@@ -599,49 +600,55 @@ below) copies into its own package and the application bundles for the Java form
 <li>License text: <a href="https://codeberg.org/grammar-orchard/tree-sitter-java-orchard/raw/tag/v0.5.18/LICENSE">https://codeberg.org/grammar-orchard/tree-sitter-java-orchard/raw/tag/v0.5.18/LICENSE</a>,
 retrieved 2026-10-03, unmodified.</li>
 </ul>
-<h3 id="elkjs-inside-mermaid-and-inside-terrastruct-d2">elkjs (inside mermaid and inside @terrastruct/d2)</h3>
+<h3 id="elkjs-inside-mermaid-js-layout-elk">elkjs (inside @mermaid-js/layout-elk)</h3>
 <ul>
-<li>Version: 0.12.1 (the npm package, a dependency of <code>mermaid</code>) and 0.8.2 (inside <code>@terrastruct/d2</code>,
-as stated in <code>d2layouts/d2elklayout/NOTICE.txt</code> of the d2 repository)</li>
-<li>License: Eclipse Public License 2.0 (EPL-2.0) (for 0.12.1, chosen from EPL-2.0 OR
-GPL-3.0-or-later) — see <a href="elkjs-LICENSE.txt"><code>elkjs-LICENSE.txt</code></a></li>
-<li>Copyright (as stated in the license banners of the files):
+<li>Version: 0.12.0 (the npm package, a dependency of <code>@mermaid-js/layout-elk</code>)</li>
+<li>License: Eclipse Public License 2.0 (EPL-2.0), chosen from EPL-2.0 OR GPL-3.0-or-later — see
+<a href="NPM-LICENSES.txt"><code>NPM-LICENSES.txt</code></a></li>
+<li>Copyright (as stated in the license banners of the package):
 <ul>
 <li>Copyright (c) 2017 Kiel University and others.</li>
 <li>Copyright (c) 2021 Kiel University and others.</li>
 </ul>
 </li>
 <li>Source: <a href="https://github.com/kieler/elkjs">https://github.com/kieler/elkjs</a></li>
-<li>Shipped as: 0.12.1 is bundled into the application from the npm package; 0.8.2 is <code>elk.js</code>, which
-<code>@terrastruct/d2</code> (MPL-2.0, listed below) carries Brotli-compressed in its <code>dist/browser/index.js</code>.
-Neither is modified.</li>
-<li>License text: <a href="https://raw.githubusercontent.com/kieler/elkjs/0.8.2/LICENSE.md">https://raw.githubusercontent.com/kieler/elkjs/0.8.2/LICENSE.md</a>, retrieved 2026-11-22,
-unmodified</li>
+<li>Shipped as: bundled into the application from the npm package (its <code>lib/elk-worker.min.js</code>), not
+modified</li>
 </ul>
 <p>elkjs is distributed under the Eclipse Public License 2.0, not under the Plotdown license terms. Its
-Source Code is available under the EPL-2.0 from the upstream project, at the tags 0.12.1
-(<a href="https://github.com/kieler/elkjs/tree/0.12.1">https://github.com/kieler/elkjs/tree/0.12.1</a>) and 0.8.2 (<a href="https://github.com/kieler/elkjs/tree/0.8.2">https://github.com/kieler/elkjs/tree/0.8.2</a>).
-<code>elk.js</code> is compiled with GWT from the Java sources of the Eclipse Layout Kernel (ELK, also under the
-EPL-2.0). According to their release notes, elkjs 0.12.1 is based on ELK 0.12.1
-(<a href="https://github.com/eclipse/elk/tree/v0.12.1">https://github.com/eclipse/elk/tree/v0.12.1</a>) and elkjs 0.8.2 on ELK 0.8.1
-(<a href="https://github.com/eclipse/elk/tree/v0.8.1">https://github.com/eclipse/elk/tree/v0.8.1</a>).</p>
-<h3 id="freetype-go-inside-terrastruct-d2">Freetype-Go (inside @terrastruct/d2)</h3>
+Source Code is available under the EPL-2.0 from the upstream project, at the tag 0.12.0
+(<a href="https://github.com/kieler/elkjs/tree/0.12.0">https://github.com/kieler/elkjs/tree/0.12.0</a>). It is compiled with GWT from the Java sources of the
+Eclipse Layout Kernel (ELK, also under the EPL-2.0). According to its release notes
+(<a href="https://github.com/kieler/elkjs/releases/tag/0.12.0">https://github.com/kieler/elkjs/releases/tag/0.12.0</a>), elkjs 0.12.0 is based on ELK 0.12.0, whose
+sources are at <a href="https://github.com/eclipse-elk/elk/tree/v0.12.0">https://github.com/eclipse-elk/elk/tree/v0.12.0</a>.</p>
+<h3 id="elk-go-inside-d2lang-d2">elk-go (inside @d2lang/d2)</h3>
 <ul>
-<li>Version: v0.0.0-20170609003504-e2365dfdc4a0 (as listed in the Go build info of <code>d2.wasm</code>)</li>
-<li>License: FreeType License (FTL), chosen from (FTL OR GPL-2.0-or-later) — see <a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a></li>
-<li>Copyright (as stated in its source files):
+<li>Version: v0.3.2 (as listed in the <code>go.mod</code> of d2 v0.12.0)</li>
+<li>License: Eclipse Public License 2.0 (EPL-2.0) — see <a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a>, which also has the
+Apache-2.0 and BSD-3-Clause texts of the parts it adapted from GWT and V8</li>
+<li>Source: <a href="https://github.com/d2lang/elk-go">https://github.com/d2lang/elk-go</a></li>
+<li>Shipped as: part of <code>d2.wasm</code>, which <code>@d2lang/d2</code> carries Brotli-compressed in its
+<code>dist/browser/index.js</code></li>
+</ul>
+<p>elk-go, a Go port of the Eclipse Layout Kernel, is distributed under the Eclipse Public License 2.0,
+not under the Plotdown license terms. Its Source Code is available under the EPL-2.0 from the upstream
+project, at the tag v0.3.2 (<a href="https://github.com/d2lang/elk-go/tree/v0.3.2">https://github.com/d2lang/elk-go/tree/v0.3.2</a>).</p>
+<p>The Eclipse Public License 2.0 applies to elkjs and elk-go. They are provided on an &quot;AS IS&quot; basis,
+without warranties or conditions of any kind, either express or implied, including warranties or
+conditions of title, non-infringement, merchantability and fitness for a particular purpose; these are
+disclaimed on behalf of all Contributors. No Contributor is liable for any damages, including direct,
+indirect, special, incidental and consequential damages such as lost profits.</p>
+<h3 id="mathjax-inside-mermaid-js-plugin-math-and-d2lang-d2">MathJax (inside @mermaid-js/plugin-math and @d2lang/d2)</h3>
 <ul>
-<li>Copyright 2010 The Freetype-Go Authors</li>
+<li>Version: 4.1.3, with the MathJax TeX font 4.1.3, in <code>@mermaid-js/plugin-math</code> (as stated in the
+third-party notices of <code>@mermaid-js/mermaid-max</code>); in <code>d2.wasm</code>, mathjax-go v0.1.2, a Go
+translation of portions of MathJax 3.2.2 and mhchemParser 4.1.1</li>
+<li>License: Apache License 2.0 (Apache-2.0) — see <a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a></li>
+<li>Copyright: Copyright (c) 2017-2026 The MathJax Consortium; for mathjax-go, the copyright lines of its
+<code>NOTICE</code> file, included in <a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a></li>
+<li>Source: <a href="https://github.com/mathjax/MathJax-src/tree/4.1.3">https://github.com/mathjax/MathJax-src/tree/4.1.3</a>, <a href="https://github.com/mathjax/MathJax-fonts">https://github.com/mathjax/MathJax-fonts</a>
+and <a href="https://github.com/d2lang/mathjax-go/tree/v0.1.2">https://github.com/d2lang/mathjax-go/tree/v0.1.2</a></li>
 </ul>
-</li>
-<li>Source: <a href="https://github.com/golang/freetype">https://github.com/golang/freetype</a></li>
-<li>Shipped as: part of <code>d2.wasm</code>, which <code>@terrastruct/d2</code> carries Brotli-compressed</li>
-</ul>
-<p>Freetype-Go (golang/freetype) is offered under a choice of the FreeType License (FTL) or the GNU GPL
-v2 or later (see its <code>LICENSE</code>). Plotdown uses it under the FTL, not the GPL; the FTL text is its
-<code>licenses/ftl.txt</code>, included in <a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a>. As the FTL requires:</p>
-<p>Portions of this software are copyright © 1996-2002, 2006 The FreeType Project
-(<a href="https://www.freetype.org">https://www.freetype.org</a>). All rights reserved.</p>
 <h2 id="syntax-highlighting-grammars">Syntax highlighting grammars</h2>
 <p>TextMate grammars for the diagram languages, taken unmodified from the VS Code extensions published
 on Open VSX (retrieved 2026-10-06) and bundled into the application.
@@ -749,45 +756,23 @@ its <code>app.asar</code>.</p>
 <ul>
 <li><a href="NPM-DEPENDENCIES.csv"><code>NPM-DEPENDENCIES.csv</code></a> — the index: name@version, license, the license used (when there is a
 choice) and repository of each of those packages (the application package itself is excluded).</li>
-<li><a href="NPM-LICENSES.txt"><code>NPM-LICENSES.txt</code></a> — the texts: the same list with each package's own license file appended, so
-the MIT / BSD / ISC / Apache copyright notices ship with the application as those licenses require.</li>
+<li><a href="NPM-LICENSES.txt"><code>NPM-LICENSES.txt</code></a> — the texts: the same list with each package's own license file and third-party
+notices appended, so the MIT / BSD / ISC / Apache copyright notices ship with the application as
+those licenses require. The code that mermaid and d2 ported from other projects is in those notices.</li>
 <li><a href="EMBEDDED-COMPONENTS.csv"><code>EMBEDDED-COMPONENTS.csv</code></a> — the index of the components inside the shipped files, with the file
-each one is in: the packages baked into mermaid's bundle, the Go modules, Go itself and the other
-components inside <code>@terrastruct/d2</code>, the Graphviz build inside <code>plantuml.jar</code>, the libraries in the
+each one is in: the components prebuilt into mermaid's packages, the Go modules, Go itself and the
+other components inside <code>@d2lang/d2</code>, the Graphviz build inside <code>plantuml.jar</code>, the libraries in the
 Windows build of Graphviz that are not under the GNU LGPL, and Mantle and ReactiveObjC in Electron
 for macOS.</li>
 <li><a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a> — their texts, with the copyright lines taken from the shipped files when
 a license file has none.</li>
 </ul>
-<p>A few packages carry no license file of their own. For those the text is taken from
-<code>npm-texts/</code>, copied unmodified from the upstream repository at the commit the package was
-published from (its npm <code>gitHead</code>), retrieved 2026-10-03:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Package</th>
-<th>License</th>
-<th>Text</th>
-<th>Retrieved from</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>@terrastruct/d2@0.1.33</code></td>
-<td>MPL-2.0</td>
-<td><a href="npm-texts/terrastruct-d2.txt"><code>npm-texts/terrastruct-d2.txt</code></a></td>
-<td><a href="https://raw.githubusercontent.com/terrastruct/d2/581c91096b62d644fb5168313142c836b7e68e74/LICENSE.txt">https://raw.githubusercontent.com/terrastruct/d2/581c91096b62d644fb5168313142c836b7e68e74/LICENSE.txt</a></td>
-</tr>
-</tbody>
-</table></div>
-<p>@terrastruct/d2 is distributed under the Mozilla Public License 2.0, not under the Plotdown license
+<p><code>@d2lang/d2@0.5.0</code> is distributed under the Mozilla Public License 2.0, not under the Plotdown license
 terms. Plotdown bundles the browser build of the npm package
-(<a href="https://registry.npmjs.org/@terrastruct/d2/-/d2-0.1.33.tgz">https://registry.npmjs.org/@terrastruct/d2/-/d2-0.1.33.tgz</a>) without changing its code. Its source
-code is available from the upstream repository (<a href="https://github.com/terrastruct/d2">https://github.com/terrastruct/d2</a>). According to the
-Go build info in
-<code>d2.wasm</code>, upstream built the Wasm binary from commit 581c91096b62d644fb5168313142c836b7e68e74
-(<a href="https://github.com/terrastruct/d2/tree/581c91096b62d644fb5168313142c836b7e68e74">https://github.com/terrastruct/d2/tree/581c91096b62d644fb5168313142c836b7e68e74</a>) with uncommitted
-local changes (<code>vcs.modified=true</code>).</p>
+(<a href="https://registry.npmjs.org/@d2lang/d2/-/d2-0.5.0.tgz">https://registry.npmjs.org/@d2lang/d2/-/d2-0.5.0.tgz</a>) without changing its code. Its source code is
+available from the upstream repository, at the tag v0.12.0, whose D2.js is 0.5.0
+(<a href="https://github.com/d2lang/d2/tree/v0.12.0">https://github.com/d2lang/d2/tree/v0.12.0</a>). The Go modules inside <code>d2.wasm</code> are listed from that
+source, because the binary carries no build info.</p>
 <p><code>lazy-val@1.0.5</code> (MIT, a dependency of <code>electron-updater</code>) ships no license text, and its upstream
 repository (<a href="https://github.com/develar/lazy-val">https://github.com/develar/lazy-val</a>, checked 2026-11-08 at
 <code>b69ad4119f1b19bdab13c61ee2fcc88d46b89071</code>) has none either; its <code>package.json</code> declares <code>MIT</code> with
@@ -798,7 +783,7 @@ Its <code>LICENSE</code> file is the bare Apache text without a copyright line (
 text), so <a href="NPM-LICENSES.txt"><code>NPM-LICENSES.txt</code></a> adds the copyright notice from the package's own license banner (<code>dist/purify.es.mjs</code>: &quot;(c) Cure53 and other
 contributors&quot;) and the chosen license in front of that text. Neither the package nor the upstream
 repository ships a NOTICE file.</p>
-<p><code>elkjs</code> (a dependency of <code>mermaid</code>) is offered under (EPL-2.0 OR GPL-3.0-or-later); Plotdown uses it
+<p><code>elkjs</code> (a dependency of <code>@mermaid-js/layout-elk</code>) is offered under (EPL-2.0 OR GPL-3.0-or-later); Plotdown uses it
 under the Eclipse Public License 2.0. Its license file is the bare EPL text without a copyright line,
 so <a href="NPM-LICENSES.txt"><code>NPM-LICENSES.txt</code></a> adds the copyright notices from the package's own license banners (<code>lib/elk-api.js</code>,
 <code>lib/elk.bundled.js</code>: &quot;Copyright (c) 2017 / 2021 Kiel University and others.&quot;), the chosen license
@@ -849,51 +834,38 @@ and the source code location (<a href="https://github.com/kieler/elkjs">https://
         <li><a href="dot_libs/webp.txt"><code>dot_libs/webp.txt</code></a></li>
         <li><a href="dot_libs/xz.txt"><code>dot_libs/xz.txt</code></a></li>
         <li><a href="dot_libs/zstd.txt"><code>dot_libs/zstd.txt</code></a></li>
-        <li><a href="elkjs-LICENSE.txt"><code>elkjs-LICENSE.txt</code></a></li>
         <li><a href="feather-LICENSE.txt"><code>feather-LICENSE.txt</code></a></li>
         <li><a href="github-vscode-theme-LICENSE.txt"><code>github-vscode-theme-LICENSE.txt</code></a></li>
         <li><a href="lucide-LICENSE.txt"><code>lucide-LICENSE.txt</code></a></li>
         <li><a href="npm-texts/lazy-val.txt"><code>npm-texts/lazy-val.txt</code></a></li>
-        <li><a href="npm-texts/terrastruct-d2.txt"><code>npm-texts/terrastruct-d2.txt</code></a></li>
         <li><a href="octicons-LICENSE.txt"><code>octicons-LICENSE.txt</code></a></li>
         <li><a href="texts/fastdom.txt"><code>texts/fastdom.txt</code></a></li>
-        <li><a href="texts/go-github.com-PuerkitoBio-goquery-v1.10.0.txt"><code>texts/go-github.com-PuerkitoBio-goquery-v1.10.0.txt</code></a></li>
-        <li><a href="texts/go-github.com-alecthomas-chroma-v2-v2.14.0.txt"><code>texts/go-github.com-alecthomas-chroma-v2-v2.14.0.txt</code></a></li>
-        <li><a href="texts/go-github.com-andybalholm-brotli-v1.2.0.txt"><code>texts/go-github.com-andybalholm-brotli-v1.2.0.txt</code></a></li>
-        <li><a href="texts/go-github.com-andybalholm-cascadia-v1.3.2.txt"><code>texts/go-github.com-andybalholm-cascadia-v1.3.2.txt</code></a></li>
-        <li><a href="texts/go-github.com-dlclark-regexp2-v1.11.4.txt"><code>texts/go-github.com-dlclark-regexp2-v1.11.4.txt</code></a></li>
-        <li><a href="texts/go-github.com-golang-freetype-v0.0.0-20170609003504-e2365dfdc4a0.txt"><code>texts/go-github.com-golang-freetype-v0.0.0-20170609003504-e2365dfdc4a0.txt</code></a></li>
-        <li><a href="texts/go-github.com-lucasb-eyer-go-colorful-v1.2.0.txt"><code>texts/go-github.com-lucasb-eyer-go-colorful-v1.2.0.txt</code></a></li>
-        <li><a href="texts/go-github.com-mazznoer-csscolorparser-v0.1.5.txt"><code>texts/go-github.com-mazznoer-csscolorparser-v0.1.5.txt</code></a></li>
+        <li><a href="texts/go-github.com-alecthomas-chroma-v2-v2.27.0.txt"><code>texts/go-github.com-alecthomas-chroma-v2-v2.27.0.txt</code></a></li>
+        <li><a href="texts/go-github.com-d2lang-brotli-v0.2.0.txt"><code>texts/go-github.com-d2lang-brotli-v0.2.0.txt</code></a></li>
+        <li><a href="texts/go-github.com-d2lang-dagro-v0.4.1.txt"><code>texts/go-github.com-d2lang-dagro-v0.4.1.txt</code></a></li>
+        <li><a href="texts/go-github.com-d2lang-elk-go-v0.3.2.txt"><code>texts/go-github.com-d2lang-elk-go-v0.3.2.txt</code></a></li>
+        <li><a href="texts/go-github.com-d2lang-mathjax-go-v0.1.2.txt"><code>texts/go-github.com-d2lang-mathjax-go-v0.1.2.txt</code></a></li>
+        <li><a href="texts/go-github.com-d2lang-rough-go-v0.2.0.txt"><code>texts/go-github.com-d2lang-rough-go-v0.2.0.txt</code></a></li>
+        <li><a href="texts/go-github.com-d2lang-util-go-v0.2.0.txt"><code>texts/go-github.com-d2lang-util-go-v0.2.0.txt</code></a></li>
+        <li><a href="texts/go-github.com-dlclark-regexp2-v2-v2.13.2.txt"><code>texts/go-github.com-dlclark-regexp2-v2-v2.13.2.txt</code></a></li>
+        <li><a href="texts/go-github.com-go-text-typesetting-v0.3.4.txt"><code>texts/go-github.com-go-text-typesetting-v0.3.4.txt</code></a></li>
+        <li><a href="texts/go-github.com-lucasb-eyer-go-colorful-v1.4.1.txt"><code>texts/go-github.com-lucasb-eyer-go-colorful-v1.4.1.txt</code></a></li>
+        <li><a href="texts/go-github.com-mazznoer-csscolorparser-v0.2.0.txt"><code>texts/go-github.com-mazznoer-csscolorparser-v0.2.0.txt</code></a></li>
         <li><a href="texts/go-github.com-rivo-uniseg-v0.4.7.txt"><code>texts/go-github.com-rivo-uniseg-v0.4.7.txt</code></a></li>
-        <li><a href="texts/go-github.com-yuin-goldmark-v1.7.4.txt"><code>texts/go-github.com-yuin-goldmark-v1.7.4.txt</code></a></li>
-        <li><a href="texts/go-golang.org-x-exp-v0.0.0-20240909161429-701f63a606c0.txt"><code>texts/go-golang.org-x-exp-v0.0.0-20240909161429-701f63a606c0.txt</code></a></li>
-        <li><a href="texts/go-golang.org-x-image-v0.20.0.txt"><code>texts/go-golang.org-x-image-v0.20.0.txt</code></a></li>
-        <li><a href="texts/go-golang.org-x-net-v0.35.0.txt"><code>texts/go-golang.org-x-net-v0.35.0.txt</code></a></li>
-        <li><a href="texts/go-golang.org-x-text-v0.22.0.txt"><code>texts/go-golang.org-x-text-v0.22.0.txt</code></a></li>
+        <li><a href="texts/go-github.com-yuin-goldmark-v2-v2.1.17.txt"><code>texts/go-github.com-yuin-goldmark-v2-v2.1.17.txt</code></a></li>
+        <li><a href="texts/go-golang.org-x-exp-v0.0.0-20261218190411-d2ce13eaf1d9.txt"><code>texts/go-golang.org-x-exp-v0.0.0-20261218190411-d2ce13eaf1d9.txt</code></a></li>
+        <li><a href="texts/go-golang.org-x-image-v0.49.0.txt"><code>texts/go-golang.org-x-image-v0.49.0.txt</code></a></li>
+        <li><a href="texts/go-golang.org-x-net-v0.65.0.txt"><code>texts/go-golang.org-x-net-v0.65.0.txt</code></a></li>
+        <li><a href="texts/go-golang.org-x-text-v0.45.0.txt"><code>texts/go-golang.org-x-text-v0.45.0.txt</code></a></li>
         <li><a href="texts/go-golang.org-x-xerrors-v0.0.0-20240903120638-7835f813f4da.txt"><code>texts/go-golang.org-x-xerrors-v0.0.0-20240903120638-7835f813f4da.txt</code></a></li>
-        <li><a href="texts/go-oss.terrastruct.com-util-go-v0.0.0-20250213174338-243d8661088a.txt"><code>texts/go-oss.terrastruct.com-util-go-v0.0.0-20250213174338-243d8661088a.txt</code></a></li>
-        <li><a href="texts/npm-chevrotain-allstar-0.5.0.txt"><code>texts/npm-chevrotain-allstar-0.5.0.txt</code></a></li>
-        <li><a href="texts/npm-dagre-0.8.5.txt"><code>texts/npm-dagre-0.8.5.txt</code></a></li>
-        <li><a href="texts/npm-graphlib-2.1.8.txt"><code>texts/npm-graphlib-2.1.8.txt</code></a></li>
-        <li><a href="texts/npm-js-yaml-4.3.2.txt"><code>texts/npm-js-yaml-4.3.2.txt</code></a></li>
-        <li><a href="texts/npm-langium-4.4.0.txt"><code>texts/npm-langium-4.4.0.txt</code></a></li>
-        <li><a href="texts/npm-lodash-4.17.15.txt"><code>texts/npm-lodash-4.17.15.txt</code></a></li>
-        <li><a href="texts/npm-lodash-es-4.18.1.txt"><code>texts/npm-lodash-es-4.18.1.txt</code></a></li>
-        <li><a href="texts/npm-path-browserify-1.0.1.txt"><code>texts/npm-path-browserify-1.0.1.txt</code></a></li>
-        <li><a href="texts/npm-vscode-jsonrpc-9.0.3.txt"><code>texts/npm-vscode-jsonrpc-9.0.3.txt</code></a></li>
-        <li><a href="texts/npm-vscode-languageserver-protocol-3.18.4.txt"><code>texts/npm-vscode-languageserver-protocol-3.18.4.txt</code></a></li>
-        <li><a href="texts/npm-vscode-languageserver-textdocument-1.0.15.txt"><code>texts/npm-vscode-languageserver-textdocument-1.0.15.txt</code></a></li>
-        <li><a href="texts/npm-vscode-languageserver-types-3.18.4.txt"><code>texts/npm-vscode-languageserver-types-3.18.4.txt</code></a></li>
-        <li><a href="texts/npm-vscode-uri-3.1.0.txt"><code>texts/npm-vscode-uri-3.1.0.txt</code></a></li>
-        <li><a href="texts/npm-web-worker-1.2.0.txt"><code>texts/npm-web-worker-1.2.0.txt</code></a></li>
         <li><a href="texts/url-Mantle-Mantle-2a8e2123a3931038179ee06105c9e6ec336b12ea-LICENSE.txt"><code>texts/url-Mantle-Mantle-2a8e2123a3931038179ee06105c9e6ec336b12ea-LICENSE.txt</code></a></li>
         <li><a href="texts/url-PCRE2Project-pcre2-pcre2-10.43-LICENCE.txt"><code>texts/url-PCRE2Project-pcre2-pcre2-10.43-LICENCE.txt</code></a></li>
         <li><a href="texts/url-ReactiveCocoa-ReactiveObjC-74ab5baccc6f7202c8ac69a8d1e152c29dc1ea76-LICENSE.txt"><code>texts/url-ReactiveCocoa-ReactiveObjC-74ab5baccc6f7202c8ac69a8d1e152c29dc1ea76-LICENSE.txt</code></a></li>
         <li><a href="texts/url-adobe-fonts-source-code-pro-2.038R-ro-1.058R-it-1.018R-VAR-LICENSE.txt"><code>texts/url-adobe-fonts-source-code-pro-2.038R-ro-1.058R-it-1.018R-VAR-LICENSE.txt</code></a></li>
         <li><a href="texts/url-adobe-fonts-source-sans-2.045R-ro-1.095R-it-LICENSE.txt"><code>texts/url-adobe-fonts-source-sans-2.045R-ro-1.095R-it-LICENSE.txt</code></a></li>
+        <li><a href="texts/url-d2lang-tinygo-v0.44.0-d2.3-LICENSE.txt"><code>texts/url-d2lang-tinygo-v0.44.0-d2.3-LICENSE.txt</code></a></li>
         <li><a href="texts/url-faiface-pixel-master-LICENSE.txt"><code>texts/url-faiface-pixel-master-LICENSE.txt</code></a></li>
-        <li><a href="texts/url-golang-go-go1.24.6-LICENSE.txt"><code>texts/url-golang-go-go1.24.6-LICENSE.txt</code></a></li>
+        <li><a href="texts/url-golang-go-go1.27.4-LICENSE.txt"><code>texts/url-golang-go-go1.27.4-LICENSE.txt</code></a></li>
         <li><a href="texts/url-googlefonts-fuzzy-bubbles-master-OFL.txt"><code>texts/url-googlefonts-fuzzy-bubbles-master-OFL.txt</code></a></li>
         <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-brotli-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-brotli-copyright.txt</code></a></li>
         <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-bzip2-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-bzip2-copyright.txt</code></a></li>
@@ -911,10 +883,9 @@ and the source code location (<a href="https://github.com/kieler/elkjs">https://
         <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-tcl-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-tcl-copyright.txt</code></a></li>
         <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-tiff-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-tiff-copyright.txt</code></a></li>
         <li><a href="texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-zlib-copyright.txt"><code>texts/url-graphviz-graphviz-windows-dependencies---raw-92e3bb73c8b6532e3f546e3f128cde679e527e67-vcpkg-installed-x64-windows-share-zlib-copyright.txt</code></a></li>
-        <li><a href="texts/url-mathjax-MathJax-src-3.2.2-LICENSE.txt"><code>texts/url-mathjax-MathJax-src-3.2.2-LICENSE.txt</code></a></li>
-        <li><a href="texts/url-mhchem-mhchemParser-master-LICENSE.txt"><code>texts/url-mhchem-mhchemParser-master-LICENSE.txt</code></a></li>
-        <li><a href="texts/url-rough-stuff-rough-master-LICENSE.txt"><code>texts/url-rough-stuff-rough-master-LICENSE.txt</code></a></li>
         <li><a href="texts/url-sindresorhus-github-markdown-css-main-license.txt"><code>texts/url-sindresorhus-github-markdown-css-main-license.txt</code></a></li>
+        <li><a href="texts/url-spdx-license-list-data-v3.25.0-text-Apache-2.0.txt"><code>texts/url-spdx-license-list-data-v3.25.0-text-Apache-2.0.txt</code></a></li>
+        <li><a href="texts/url-spdx-license-list-data-v3.25.0-text-MIT.txt"><code>texts/url-spdx-license-list-data-v3.25.0-text-MIT.txt</code></a></li>
         <li><a href="tree-sitter-java-orchard-LICENSE.txt"><code>tree-sitter-java-orchard-LICENSE.txt</code></a></li>
         <li><a href="vscode-markdown-tm-grammar-LICENSE.txt"><code>vscode-markdown-tm-grammar-LICENSE.txt</code></a></li>
         <li><a href="vscode-mermaid-syntax-highlight-LICENSE.txt"><code>vscode-mermaid-syntax-highlight-LICENSE.txt</code></a></li>

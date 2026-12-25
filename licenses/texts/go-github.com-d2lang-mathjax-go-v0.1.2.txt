@@ -1,3 +1,4 @@
+
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -199,3 +200,72 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+mathjax-go
+Copyright 2026 D2 contributors
+
+This product includes a Go translation and modification of portions of
+MathJax 3.2.2:
+
+  Project: MathJax
+  Copyright (c) 2009-2022 The MathJax Consortium
+  Repository: https://github.com/mathjax/MathJax-src
+  License: Apache License 2.0
+
+The translated TeX color support also retains its additional upstream
+copyright attribution:
+
+  Copyright (c) 2018-2022 Omar Al-Ithawi and The MathJax Consortium
+
+The mhchem package includes a Go translation and modification of
+mhchemParser 4.1.1:
+
+  Project: mhchemParser
+  Copyright (c) 2015-2021 Martin Hensel
+  Repository: https://github.com/mhchem/mhchemParser
+  License: Apache License 2.0
+
+The initial Go translation structure for portions of that package was adapted
+from Luo-Studio/go-tex:
+
+  Project: go-tex
+  Commit: 60635a3613c51e710fd5cb57e1d7eeb7b3163a1f
+  Copyright (c) 2026 luo-studio
+  Copyright (c) erweixin (upstream RaTeX)
+  Repository: https://github.com/Luo-Studio/go-tex
+  License: MIT
+
+The Apache License 2.0 is in LICENSE. The additional MIT license is in
+LICENSES/MIT-Luo-Studio.txt. Source provenance and the exact compatibility
+artifacts are recorded in PROVENANCE.md.
+
+No MathJax or mhchem JavaScript is linked into or executed by the production Go
+library. The repository contains a small test-only Node.js driver that can run
+externally supplied, cryptographically pinned JavaScript assets as a
+differential oracle.
+
+MIT License
+
+Copyright (c) 2026 luo-studio
+Copyright (c) erweixin (upstream RaTeX)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This notice applies to the initial Go translation structure adapted from
+Luo-Studio/go-tex commit 60635a3613c51e710fd5cb57e1d7eeb7b3163a1f.
