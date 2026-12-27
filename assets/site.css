@@ -45,7 +45,7 @@ ul { padding: 0; list-style: none; }
 .board .actions .note { margin-top: 10px; }
 .stage img { display: block; max-width: none; height: auto; width: var(--mw, 108%); margin: 12px 0 0 calc(var(--mw, 108%) * var(--pl) * -1); }
 .hero .stage img { --mw: 170%; }
-.s-popout .stage img { --mw: 150%; }
+.s-formatted .stage img, .s-popout .stage img { --mw: 150%; }
 .s-folder .stage img { --mw: 130%; }
 @media (min-width: 1100px) {
   .header-inner { padding: 12px calc(96 * var(--u)); }
@@ -60,14 +60,14 @@ ul { padding: 0; list-style: none; }
   .band .container, .site-footer .footer-inner { max-width: 1920px; padding-left: calc(96 * var(--u)); padding-right: calc(96 * var(--u)); }
   .text { position: relative; z-index: 1; }
 
-  /* 縦の型（写真 1・2・5）: 左の 664px の欄に見出しと文、右に画面 */
+  /* 縦の型（写真 1・5）: 左の 664px の欄に見出しと文、右に画面 */
   .tall .board { display: grid; grid-template-columns: calc(664 * var(--u)) minmax(0, 1fr); padding-left: calc(96 * var(--u)); padding-top: calc(86 * var(--u)); }
   .tall .text { padding-top: calc(104 * var(--u)); }
   .tall .stage img { margin: 0 0 calc(-44 * var(--u)) calc((var(--x) - 760) * var(--u)); }
   .hero .board { padding-top: calc(52 * var(--u)); }
   .hero .text { padding-top: calc(8 * var(--u)); }
 
-  /* 横の型（写真 3・4・6）: 上に見出しと文、下に画面 */
+  /* 横の型（写真 2・3・4・6）: 上に見出しと文、下に画面 */
   .wide .board { padding-top: calc(110 * var(--u)); }
   .wide .text { padding-left: calc(96 * var(--u)); }
   .wide .sub { max-width: none; margin-top: calc(24 * var(--u)); }
