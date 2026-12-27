@@ -97,9 +97,9 @@
     return `<div class="pdl-win pdl-pop" data-pdl="pop" hidden><div class="pdl-band">PlantUML${OS_BUTTONS}</div><div class="pdl-cm" data-pdl="cm"></div></div>`;
   }
 
-  /** PlantUML の 1 行を色付けした HTML にする（製品のソースの表示の GitHub Light の色。Store の写真 1 の色付けと同じ） */
+  /** PlantUML の 1 行を色付けした HTML にする（製品のソースの表示の GitHub Light の色と、色の値の前の四角。Store の写真 1 と同じ） */
   function highlight(line) {
-    const name = (s) => s.replace(/"[^"]*"|\bas\b|#?\w+/g, (m) => (m[0] === '"' ? `<span class="s">${m}</span>` : m === "as" ? '<span class="k">as</span>' : `<span class="n">${m}</span>`));
+    const name = (s) => s.replace(/"[^"]*"|\bas\b|#?\w+/g, (m) => (m[0] === '"' ? `<span class="s">${m}</span>` : m === "as" ? '<span class="k">as</span>' : `${m[0] === "#" ? `<span class="pdl-swatch" style="background-color:${m}"></span>` : ""}<span class="n">${m}</span>`));
     let m;
     if (/^@(startuml|enduml)$/.test(line)) return `<span class="k">${line}</span>`;
     if ((m = /^(!theme)( .*)?$/.exec(line))) return `<span class="p">${m[1]}</span>${m[2] ? ` <span class="n">${m[2].slice(1)}</span>` : ""}`;

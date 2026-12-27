@@ -126,6 +126,7 @@
 .pdl-code .p { color: #6f42c1; }
 .pdl-code .n { color: #005cc5; }
 .pdl-code .s { color: #032f62; }
+.pdl-swatch { display: inline-block; box-sizing: border-box; width: .8em; height: .8em; margin: 0 .2em; border: 1px solid #24292e; vertical-align: -.05em; }
 .pdl-cm .pdl-caret { height: 1.25em; margin: 0 -.6px; border-left: 1.2px solid #000; vertical-align: top; animation-duration: 1.2s; }
 
 /* 最初に戻る直前に、文書の内容とポップアウトを透明にする */
