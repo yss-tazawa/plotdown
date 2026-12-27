@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog — Plotdown</title>
+<meta name="description" content="What changed in each version of Plotdown.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plotdown">
+<meta property="og:title" content="Changelog — Plotdown">
+<meta property="og:description" content="What changed in each version of Plotdown.">
+<meta property="og:image" content="https://plotdown.app/assets/og-image.png">
+<meta property="og:url" content="https://plotdown.app/changelog/">
+<link rel="canonical" href="https://plotdown.app/changelog/">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><img src="/assets/icon-64.png" width="32" height="32" alt=""><span>Plotdown</span></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/#features">Features</a>
+      <a href="/#get">Get Plotdown</a>
+      <a href="/#alpha">About the alpha</a>
+      <a href="/#support">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap doc">
+    <article class="prose">
+      <h1>Changelog</h1>
+      <p>What changed in each version of Plotdown.</p>
+<h2 id="1-0-6">1.0.6 - 2026-12-27</h2>
+<h3>Added</h3>
+<ul>
+<li>Hex colors in PlantUML, Mermaid, and D2 code now have a color swatch in Source mode and 2-Panel mode. Click the swatch to pick another color.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Quitting Plotdown no longer asks you to save: your unsaved changes are kept and Plotdown reopens where you left off, and you can turn this off in Settings › System › Keep Unsaved Changes on Quit.</li>
+</ul>
+<h2 id="1-0-5">1.0.5 - 2026-12-26</h2>
+<h3>Changed</h3>
+<ul>
+<li>The anchor of a heading is now the same as on GitHub (<code>#a--b</code> for <code>## A &amp; B</code>), so a link written with an earlier anchor may need updating. To update a table of contents, delete it and insert it again.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>A diagram with text after its language (<code>```mermaid title</code>) now also appears as a diagram in the preview in 2-Panel mode and in exported HTML and PDF.</li>
+<li>In Source mode, making bold text italic no longer removes the bold.</li>
+<li>After you fix an error in a diagram, the old error no longer appears over the fixed diagram.</li>
+<li>The Explorer no longer empties when the folder it shows is briefly unavailable.</li>
+</ul>
+<h2 id="1-0-4">1.0.4 - 2026-12-25</h2>
+<h3>Added</h3>
+<ul>
+<li>The Diagram Viewer can search the text in a diagram.</li>
+<li>The preview in 2-Panel mode has a right-click menu.</li>
+<li>View › Navigation Buttons shows buttons to go to the top or bottom, reload the file, and open a table of contents.</li>
+<li>Links in Visual mode can open with a single click (Edit › Open Links with a Click).</li>
+<li>Image Settings… can set the width of an image.</li>
+<li>Replace can preserve the case of each match.</li>
+<li>Insert › Mermaid has templates for 11 more diagrams.</li>
+<li>Settings has two more Mermaid themes, Classic and Classic Dark, and lets you choose the layout engine for Mermaid and D2.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The find bar has a new look and floats over the text.</li>
+<li>In 2-Panel mode, the source and the preview each have their own find bar.</li>
+<li>Mermaid is updated to 13 and D2 to 0.12, so diagrams look different. To keep the earlier Mermaid colors, choose the Classic theme.</li>
+<li>The Outline lists headings down to level 6.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Fixed cases where a file could be overwritten or moved to the trash by mistake.</li>
+<li>On Windows, a shared folder that is not responding no longer freezes Plotdown.</li>
+<li>Improved stability and security.</li>
+</ul>
+<h2 id="1-0-3">1.0.3 - 2026-12-21</h2>
+<p>Internal release to test updates from the Microsoft Store. No changes to the app.</p>
+<h2 id="1-0-2">1.0.2 - 2026-12-20</h2>
+<h3>Added</h3>
+<ul>
+<li>Links can jump to a heading in another file or to lines in a text file.</li>
+<li>File › Rename… and File › Move To… rename or move the open document.</li>
+<li>HTML video and audio tags can play local files.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Links to Markdown, text, and image files open in a Plotdown tab.</li>
+<li>Inserted images are linked to the original file, and pasted images are saved in their own folder, instead of the <code>assets</code> folder.</li>
+<li>Renaming, copying, and moving an image file are now done in Image Settings….</li>
+<li>Insert › Manage Image Links… is now Manage Links…, also lists links to local files, and replaces Tidy Images….</li>
+<li>The General section of Settings is split into System and Editor.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>In the Microsoft Store version, Install and Relaunch no longer shows &quot;Update Error!&quot;.</li>
+<li>Improved stability when working with links, images, and files.</li>
+</ul>
+<h2 id="1-0-1">1.0.1 - 2026-12-07</h2>
+<h3>Changed</h3>
+<ul>
+<li>Improved the text and buttons in several dialogs.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Improved stability when opening files while Plotdown is already running.</li>
+</ul>
+<h2 id="1-0-0">1.0.0 - 2026-12-03</h2>
+<p>First public alpha release.</p>
+    </article>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav aria-label="Footer">
+      <a href="/privacy/">Privacy</a>
+      <a href="/alpha-terms/">Terms</a>
+      <a href="/licenses/">Licenses</a>
+      <a href="/source/">Source</a>
+      <a href="/changelog/" aria-current="page">Changelog</a>
+      <a href="/#support">Support</a>
+    </nav>
+    <p>© 2026 JS Software Studio</p>
+    <p>Microsoft, Windows and Microsoft Store are trademarks of the Microsoft group of companies.</p>
+  </div>
+</footer>
+</body>
+</html>
