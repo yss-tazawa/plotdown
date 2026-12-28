@@ -41,19 +41,23 @@ available. Each section below names the component, its version and its license.<
 <li>Graphviz, under the Eclipse Public License: version 2.0 for the build that ships with Plotdown, and
 version 1.0 for the build inside the PlantUML jar (see &quot;Graphviz&quot; and &quot;Graphviz inside the PlantUML jar&quot;).</li>
 <li>The libraries used by Graphviz that are licensed under the GNU Lesser General Public License
-(LGPL) (see &quot;Graphviz (macOS) bundled libraries&quot; and &quot;Graphviz (Windows) bundled DLLs&quot;).</li>
+(LGPL) (see &quot;Graphviz (macOS) bundled libraries&quot;, &quot;Graphviz (Windows) bundled DLLs&quot; and &quot;Graphviz
+(Linux) bundled libraries&quot;).</li>
+<li>The GCC runtime libraries <code>libgcc_s</code> and <code>libstdc++</code>, under the GNU General Public License v3.0 or
+later with the GCC Runtime Library Exception, which ship with the Linux version (see &quot;Graphviz
+(Linux) bundled libraries&quot;).</li>
 <li>FFmpeg, under the LGPL, which ships inside Electron (see &quot;FFmpeg&quot;).</li>
 <li>The Eclipse Temurin Java runtime, under the GNU General Public License v2.0 with the Classpath
 Exception (see &quot;Eclipse Temurin&quot;).</li>
 </ul>
 <p>For every released version of Plotdown, <a href="/source/">https://plotdown.app/source</a> lists these components and
 their versions. It provides a copy of the complete corresponding source code of the LGPL libraries,
-FFmpeg and Eclipse Temurin, and links to the place where the Graphviz project publishes the source
+the GCC runtime libraries, FFmpeg and Eclipse Temurin, and links to the place where the Graphviz project publishes the source
 code of Graphviz.</p>
 <p>For at least three years after we (JS Software Studio, the publisher of Plotdown) last distribute a
 version of Plotdown, we will also give any third party a complete machine-readable copy of the
 corresponding source code of the components listed above (Graphviz, the LGPL libraries that
-Graphviz uses, FFmpeg and Eclipse Temurin) for that version, on a medium customarily used for
+Graphviz uses, the GCC runtime libraries, FFmpeg and Eclipse Temurin) for that version, on a medium customarily used for
 software interchange, for a charge no more than our cost of physically performing the
 distribution. To ask for it, write to support@plotdown.app with the Plotdown version and platform.</p>
 <p>Your rights in the LGPL libraries and FFmpeg come from the LGPL itself, and the Plotdown license
@@ -114,22 +118,25 @@ jar.</li>
 </ul>
 <h3 id="graphviz">Graphviz</h3>
 <ul>
-<li>Version: 16.1.2 (the same pinned version on macOS and Windows)</li>
+<li>Version: 16.1.2 (the same pinned version on macOS, Windows and Linux)</li>
 <li>License: Eclipse Public License 2.0 (EPL-2.0) — see <a href="Graphviz-LICENSE.txt"><code>Graphviz-LICENSE.txt</code></a></li>
 <li>Copyright: (C) AT&amp;T Corp. and the Graphviz contributors</li>
-<li>Source: <a href="https://gitlab.com/graphviz/graphviz">https://gitlab.com/graphviz/graphviz</a> (source archive for both platforms
+<li>Source: <a href="https://gitlab.com/graphviz/graphviz">https://gitlab.com/graphviz/graphviz</a> (source archive for all platforms
 <a href="https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/graphviz-16.1.2.tar.xz"><code>https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/graphviz-16.1.2.tar.xz</code></a>; the Windows binaries come from
-<a href="https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/windows_10_cmake_Release_Graphviz-16.1.2-win64.zip"><code>https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/windows_10_cmake_Release_Graphviz-16.1.2-win64.zip</code></a>)</li>
+<a href="https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/windows_10_cmake_Release_Graphviz-16.1.2-win64.zip"><code>https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/windows_10_cmake_Release_Graphviz-16.1.2-win64.zip</code></a>; the Linux binaries come from
+<a href="https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/ubuntu_24.04_graphviz-16.1.2-cmake.deb"><code>https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/ubuntu_24.04_graphviz-16.1.2-cmake.deb</code></a>)</li>
 <li>Shipped as:
 <ul>
 <li>macOS — <code>dot</code> plus the shared libraries it needs in <code>dot_libs/</code> (see the table below)</li>
 <li>Windows — <code>dot.exe</code> and its DLLs, laid out flat next to the executable (see the table below)</li>
+<li>Linux — <code>dot</code> plus the shared libraries it needs in <code>dot_libs/</code> (see the table below)</li>
 </ul>
 </li>
 </ul>
 <p>On macOS <code>dot</code> is the build that Homebrew makes from that source archive with its <code>graphviz</code>
 formula (<code>dot -V</code> reports <strong>graphviz 16.1.2</strong>); on Windows it is the official portable build of
-the same version.</p>
+the same version; on Linux it is the official Ubuntu 24.04 build of the same version, with its
+library search path changed to the bundled libraries.</p>
 <p>Graphviz is distributed under the Eclipse Public License 2.0 (see <a href="Graphviz-LICENSE.txt"><code>Graphviz-LICENSE.txt</code></a>), not under
 the Plotdown license terms. It is provided on an &quot;AS IS&quot; basis, without warranties or conditions of
 any kind, either express or implied, including warranties or conditions of title, non-infringement,
@@ -527,9 +534,380 @@ texts are in <a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code><
 <code>pangowin32-1.0-0.dll</code>, <code>pathplan.dll</code>, <code>pcre2-8.dll</code>, <code>pixman-1-0.dll</code>, <code>tcl86t.dll</code>,
 <code>tcldot.dll</code>, <code>tcldot_builtin.dll</code>, <code>tclplan.dll</code>, <code>tiff.dll</code>, <code>vcruntime140.dll</code>,
 <code>vcruntime140_1.dll</code>, <code>xdot.dll</code>, <code>zlib1.dll</code>.</p>
+<h4 id="graphviz-linux-bundled-libraries">Graphviz (Linux) bundled libraries</h4>
+<p>The Linux build is the official Ubuntu 24.04 package of the Graphviz project. The libraries it needs
+are copied next to it from Ubuntu 24.04, at the versions listed below; the C library (glibc) is not
+bundled. Plotdown does not change the source code of these libraries; when the bundle is made, their
+library search path (RUNPATH) is rewritten to the bundled folder. <code>libtiff.so.6</code> is not the file from
+the Ubuntu package: JS Software Studio built it from the Ubuntu source package listed below, with
+<code>--disable-jbig --disable-static --enable-ld-version-script</code>. Its source code and the build steps are
+at <a href="/source/">https://plotdown.app/source</a>.</p>
+<p>Except for the <code>graphviz</code> row, the libraries are <strong>not</strong> covered by the Graphviz license; each keeps
+its own. The files in the <code>graphviz</code> row are part of Graphviz itself. For each of the other source
+packages, <code>linux-copyright/&lt;source package&gt;/</code> holds the copyright file that Ubuntu ships with the
+library, with its copyright notices and license terms. Those files describe the whole source package,
+including tools, tests and packaging that Plotdown does not ship; the table gives the main license of
+the libraries that ship. Where a copyright file refers to <code>/usr/share/common-licenses/</code>, the texts of
+the GNU GPL, the GNU LGPL and the Mozilla Public License are in <code>dot_libs/</code>, and the text of the
+Apache License 2.0 is in <a href="texts/url-spdx-license-list-data-v3.25.0-text-Apache-2.0.txt"><code>texts/url-spdx-license-list-data-v3.25.0-text-Apache-2.0.txt</code></a>. The GNU Free
+Documentation License and the Artistic License named there apply to documentation and to files that
+Plotdown does not ship.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bundled file(s)</th>
+<th>Source package and version</th>
+<th>License</th>
+<th>Copyright</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>libbrotlicommon.so.1</code>, <code>libbrotlidec.so.1</code></td>
+<td>brotli 1.1.0-2ubuntu0.1</td>
+<td>MIT</td>
+<td>Copyright (c) 2009, 2010, 2013-2015 by the Brotli Authors</td>
+<td><a href="https://launchpad.net/ubuntu/+source/brotli/1.1.0-2ubuntu0.1">https://launchpad.net/ubuntu/+source/brotli/1.1.0-2ubuntu0.1</a></td>
+</tr>
+<tr>
+<td><code>libbz2.so.1.0</code></td>
+<td>bzip2 1.0.8-5.1ubuntu0.1</td>
+<td>bzip2-1.0.6</td>
+<td>Copyright (c) 1996-2010 Julian R Seward</td>
+<td><a href="https://launchpad.net/ubuntu/+source/bzip2/1.0.8-5.1ubuntu0.1">https://launchpad.net/ubuntu/+source/bzip2/1.0.8-5.1ubuntu0.1</a></td>
+</tr>
+<tr>
+<td><code>libcairo-gobject.so.2</code>, <code>libcairo.so.2</code></td>
+<td>cairo 1.18.0-3build1</td>
+<td>LGPL-2.1-only OR MPL-1.1</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/cairo/1.18.0-3build1">https://launchpad.net/ubuntu/+source/cairo/1.18.0-3build1</a></td>
+</tr>
+<tr>
+<td><code>libexpat.so.1</code></td>
+<td>expat 2.6.1-2ubuntu0.10</td>
+<td>MIT</td>
+<td>Copyright (c) 1998-2000 Thai Open Source Software Center Ltd and Clark Cooper; 2001-2017 Expat maintainers</td>
+<td><a href="https://launchpad.net/ubuntu/+source/expat/2.6.1-2ubuntu0.10">https://launchpad.net/ubuntu/+source/expat/2.6.1-2ubuntu0.10</a></td>
+</tr>
+<tr>
+<td><code>libfontconfig.so.1</code></td>
+<td>fontconfig 2.15.0-1.1ubuntu2</td>
+<td>HPND-sell-variant</td>
+<td>Copyright (c) 2001, 2003 Keith Packard</td>
+<td><a href="https://launchpad.net/ubuntu/+source/fontconfig/2.15.0-1.1ubuntu2">https://launchpad.net/ubuntu/+source/fontconfig/2.15.0-1.1ubuntu2</a></td>
+</tr>
+<tr>
+<td><code>libfreetype.so.6</code></td>
+<td>freetype 2.13.2+dfsg-1ubuntu0.2</td>
+<td>FTL</td>
+<td>Copyright (c) 1996-2023 David Turner, Robert Wilhelm and Werner Lemberg</td>
+<td><a href="https://launchpad.net/ubuntu/+source/freetype/2.13.2+dfsg-1ubuntu0.2">https://launchpad.net/ubuntu/+source/freetype/2.13.2+dfsg-1ubuntu0.2</a></td>
+</tr>
+<tr>
+<td><code>libfribidi.so.0</code></td>
+<td>fribidi 1.0.13-3build1</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/fribidi/1.0.13-3build1">https://launchpad.net/ubuntu/+source/fribidi/1.0.13-3build1</a></td>
+</tr>
+<tr>
+<td><code>libgcc_s.so.1</code>, <code>libstdc++.so.6</code></td>
+<td>gcc-14 14.2.0-4ubuntu2~24.04.2</td>
+<td>GPL-3.0-or-later WITH GCC-exception-3.1</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/gcc-14/14.2.0-4ubuntu2~24.04.2">https://launchpad.net/ubuntu/+source/gcc-14/14.2.0-4ubuntu2~24.04.2</a></td>
+</tr>
+<tr>
+<td><code>libgdk_pixbuf-2.0.so.0</code></td>
+<td>gdk-pixbuf 2.42.10+dfsg-3ubuntu3.4</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/gdk-pixbuf/2.42.10+dfsg-3ubuntu3.4">https://launchpad.net/ubuntu/+source/gdk-pixbuf/2.42.10+dfsg-3ubuntu3.4</a></td>
+</tr>
+<tr>
+<td><code>libgio-2.0.so.0</code>, <code>libglib-2.0.so.0</code>, <code>libgmodule-2.0.so.0</code>, <code>libgobject-2.0.so.0</code></td>
+<td>glib2.0 2.80.0-6ubuntu3.10</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/glib2.0/2.80.0-6ubuntu3.10">https://launchpad.net/ubuntu/+source/glib2.0/2.80.0-6ubuntu3.10</a></td>
+</tr>
+<tr>
+<td><code>libgraphite2.so.3</code></td>
+<td>graphite2 1.3.14-2ubuntu0.24.04.1</td>
+<td>LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later</td>
+<td>Copyright (c) 2010-2011 SIL International</td>
+<td><a href="https://launchpad.net/ubuntu/+source/graphite2/1.3.14-2ubuntu0.24.04.1">https://launchpad.net/ubuntu/+source/graphite2/1.3.14-2ubuntu0.24.04.1</a></td>
+</tr>
+<tr>
+<td><code>libcdt.so.6</code>, <code>libcgraph.so.10</code>, <code>libgvc.so.7</code>, <code>libgvplugin_core.so.8</code>, <code>libgvplugin_dot_layout.so.8</code>, <code>libgvplugin_gd.so.8</code>, <code>libgvplugin_kitty.so.8</code>, <code>libgvplugin_neato_layout.so.8</code>, <code>libgvplugin_pango.so.8</code>, <code>libgvplugin_rsvg.so.8</code>, <code>libgvplugin_vt.so.8</code>, <code>libgvplugin_webp.so.8</code>, <code>libpathplan.so.4</code>, <code>libxdot.so.5</code></td>
+<td>graphviz 16.1.2</td>
+<td>EPL-2.0</td>
+<td>—</td>
+<td><a href="https://graphviz.org/">https://graphviz.org/</a></td>
+</tr>
+<tr>
+<td><code>libgts-0.7.so.5</code></td>
+<td>gts 0.7.6+darcs121130-5.2build1</td>
+<td>LGPL-2.0-or-later</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/gts/0.7.6+darcs121130-5.2build1">https://launchpad.net/ubuntu/+source/gts/0.7.6+darcs121130-5.2build1</a></td>
+</tr>
+<tr>
+<td><code>libharfbuzz.so.0</code></td>
+<td>harfbuzz 8.3.0-2ubuntu0.1</td>
+<td>MIT</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/harfbuzz/8.3.0-2ubuntu0.1">https://launchpad.net/ubuntu/+source/harfbuzz/8.3.0-2ubuntu0.1</a></td>
+</tr>
+<tr>
+<td><code>libicudata.so.74</code>, <code>libicuuc.so.74</code></td>
+<td>icu 74.2-1ubuntu3.3</td>
+<td>Unicode license (MIT style)</td>
+<td>Copyright (c) 1991-2022 Unicode, Inc.</td>
+<td><a href="https://launchpad.net/ubuntu/+source/icu/74.2-1ubuntu3.3">https://launchpad.net/ubuntu/+source/icu/74.2-1ubuntu3.3</a></td>
+</tr>
+<tr>
+<td><code>libLerc.so.4</code></td>
+<td>lerc 4.0.0+ds-4ubuntu2</td>
+<td>Apache-2.0</td>
+<td>Copyright (c) 2015-2022 Esri</td>
+<td><a href="https://launchpad.net/ubuntu/+source/lerc/4.0.0+ds-4ubuntu2">https://launchpad.net/ubuntu/+source/lerc/4.0.0+ds-4ubuntu2</a></td>
+</tr>
+<tr>
+<td><code>libbsd.so.0</code></td>
+<td>libbsd 0.12.1-1build1.1</td>
+<td>BSD-3-Clause AND BSD-2-Clause AND ISC AND MIT</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libbsd/0.12.1-1build1.1">https://launchpad.net/ubuntu/+source/libbsd/0.12.1-1build1.1</a></td>
+</tr>
+<tr>
+<td><code>libdatrie.so.1</code></td>
+<td>libdatrie 0.2.13-3build1</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libdatrie/0.2.13-3build1">https://launchpad.net/ubuntu/+source/libdatrie/0.2.13-3build1</a></td>
+</tr>
+<tr>
+<td><code>libdeflate.so.0</code></td>
+<td>libdeflate 1.19-1build1.1</td>
+<td>MIT</td>
+<td>Copyright (c) 2016, 2018 Eric Biggers</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libdeflate/1.19-1build1.1">https://launchpad.net/ubuntu/+source/libdeflate/1.19-1build1.1</a></td>
+</tr>
+<tr>
+<td><code>libffi.so.8</code></td>
+<td>libffi 3.4.6-1build1</td>
+<td>MIT</td>
+<td>Copyright (c) 1996-2024 Red Hat, Inc.; 1996-2024 Anthony Green</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libffi/3.4.6-1build1">https://launchpad.net/ubuntu/+source/libffi/3.4.6-1build1</a></td>
+</tr>
+<tr>
+<td><code>libgd.so.3</code></td>
+<td>libgd2 2.3.3-9ubuntu5.1</td>
+<td>GD</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libgd2/2.3.3-9ubuntu5.1">https://launchpad.net/ubuntu/+source/libgd2/2.3.3-9ubuntu5.1</a></td>
+</tr>
+<tr>
+<td><code>libheif.so.1</code></td>
+<td>libheif 1.17.6-1ubuntu4.12</td>
+<td>LGPL-3.0-or-later</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libheif/1.17.6-1ubuntu4.12">https://launchpad.net/ubuntu/+source/libheif/1.17.6-1ubuntu4.12</a></td>
+</tr>
+<tr>
+<td><code>libjpeg.so.8</code></td>
+<td>libjpeg-turbo 2.1.5-2ubuntu2</td>
+<td>IJG AND Zlib AND BSD-3-Clause</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libjpeg-turbo/2.1.5-2ubuntu2">https://launchpad.net/ubuntu/+source/libjpeg-turbo/2.1.5-2ubuntu2</a></td>
+</tr>
+<tr>
+<td><code>libmd.so.0</code></td>
+<td>libmd 1.1.0-2build1</td>
+<td>BSD-3-Clause AND BSD-2-Clause AND ISC AND Beerware AND public domain</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libmd/1.1.0-2build1">https://launchpad.net/ubuntu/+source/libmd/1.1.0-2build1</a></td>
+</tr>
+<tr>
+<td><code>libpng16.so.16</code></td>
+<td>libpng1.6 1.6.43-5ubuntu0.7</td>
+<td>libpng-2.0</td>
+<td>Copyright (c) 1995-2024 The PNG Reference Library Authors</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libpng1.6/1.6.43-5ubuntu0.7">https://launchpad.net/ubuntu/+source/libpng1.6/1.6.43-5ubuntu0.7</a></td>
+</tr>
+<tr>
+<td><code>librsvg-2.so.2</code></td>
+<td>librsvg 2.58.0+dfsg-1ubuntu0.1</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/librsvg/2.58.0+dfsg-1ubuntu0.1">https://launchpad.net/ubuntu/+source/librsvg/2.58.0+dfsg-1ubuntu0.1</a></td>
+</tr>
+<tr>
+<td><code>libselinux.so.1</code></td>
+<td>libselinux 3.5-2ubuntu2</td>
+<td>public domain</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libselinux/3.5-2ubuntu2">https://launchpad.net/ubuntu/+source/libselinux/3.5-2ubuntu2</a></td>
+</tr>
+<tr>
+<td><code>libthai.so.0</code></td>
+<td>libthai 0.1.29-2build1</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libthai/0.1.29-2build1">https://launchpad.net/ubuntu/+source/libthai/0.1.29-2build1</a></td>
+</tr>
+<tr>
+<td><code>libltdl.so.7</code></td>
+<td>libtool 2.4.7-7build1</td>
+<td>LGPL-2.0-or-later</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libtool/2.4.7-7build1">https://launchpad.net/ubuntu/+source/libtool/2.4.7-7build1</a></td>
+</tr>
+<tr>
+<td><code>libsharpyuv.so.0</code>, <code>libwebp.so.7</code></td>
+<td>libwebp 1.3.2-0.4build3</td>
+<td>BSD-3-Clause</td>
+<td>Copyright (c) 2010-2022 Google Inc.</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libwebp/1.3.2-0.4build3">https://launchpad.net/ubuntu/+source/libwebp/1.3.2-0.4build3</a></td>
+</tr>
+<tr>
+<td><code>libX11.so.6</code></td>
+<td>libx11 2:1.8.7-1ubuntu0.1</td>
+<td>MIT</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libx11/2:1.8.7-1ubuntu0.1">https://launchpad.net/ubuntu/+source/libx11/2:1.8.7-1ubuntu0.1</a></td>
+</tr>
+<tr>
+<td><code>libXau.so.6</code></td>
+<td>libxau 1:1.0.9-1build6</td>
+<td>MIT</td>
+<td>Copyright (c) 1988, 1998 The Open Group</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libxau/1:1.0.9-1build6">https://launchpad.net/ubuntu/+source/libxau/1:1.0.9-1build6</a></td>
+</tr>
+<tr>
+<td><code>libxcb-render.so.0</code>, <code>libxcb-shm.so.0</code>, <code>libxcb.so.1</code></td>
+<td>libxcb 1.15-1ubuntu2</td>
+<td>MIT</td>
+<td>Copyright (c) 2001-2006 Bart Massey, Jamey Sharp, and Josh Triplett</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libxcb/1.15-1ubuntu2">https://launchpad.net/ubuntu/+source/libxcb/1.15-1ubuntu2</a></td>
+</tr>
+<tr>
+<td><code>libXdmcp.so.6</code></td>
+<td>libxdmcp 1:1.1.3-0ubuntu6</td>
+<td>MIT</td>
+<td>Copyright (c) 1989, 1998 The Open Group</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libxdmcp/1:1.1.3-0ubuntu6">https://launchpad.net/ubuntu/+source/libxdmcp/1:1.1.3-0ubuntu6</a></td>
+</tr>
+<tr>
+<td><code>libXext.so.6</code></td>
+<td>libxext 2:1.3.4-1build2</td>
+<td>MIT</td>
+<td>Copyright (c) 1986, 1987, 1988, 1989, 1994, 1998 The Open Group</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libxext/2:1.3.4-1build2">https://launchpad.net/ubuntu/+source/libxext/2:1.3.4-1build2</a></td>
+</tr>
+<tr>
+<td><code>libxml2.so.2</code></td>
+<td>libxml2 2.9.14+dfsg-1.3ubuntu3.10</td>
+<td>MIT</td>
+<td>Copyright (c) 1998-2017 Daniel Veillard</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libxml2/2.9.14+dfsg-1.3ubuntu3.10">https://launchpad.net/ubuntu/+source/libxml2/2.9.14+dfsg-1.3ubuntu3.10</a></td>
+</tr>
+<tr>
+<td><code>libXpm.so.4</code></td>
+<td>libxpm 1:3.5.17-1ubuntu0.24.04.2</td>
+<td>MIT</td>
+<td>Copyright (c) 1989-95 GROUPE BULL</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libxpm/1:3.5.17-1ubuntu0.24.04.2">https://launchpad.net/ubuntu/+source/libxpm/1:3.5.17-1ubuntu0.24.04.2</a></td>
+</tr>
+<tr>
+<td><code>libXrender.so.1</code></td>
+<td>libxrender 1:0.9.10-1.1ubuntu0.1</td>
+<td>MIT</td>
+<td>Copyright (c) 2001, 2003 Keith Packard</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libxrender/1:0.9.10-1.1ubuntu0.1">https://launchpad.net/ubuntu/+source/libxrender/1:0.9.10-1.1ubuntu0.1</a></td>
+</tr>
+<tr>
+<td><code>libzstd.so.1</code></td>
+<td>libzstd 1.5.5+dfsg2-2ubuntu0.1</td>
+<td>BSD-3-Clause OR GPL-2.0-only</td>
+<td>Copyright (c) Meta Platforms, Inc. and affiliates</td>
+<td><a href="https://launchpad.net/ubuntu/+source/libzstd/1.5.5+dfsg2-2ubuntu0.1">https://launchpad.net/ubuntu/+source/libzstd/1.5.5+dfsg2-2ubuntu0.1</a></td>
+</tr>
+<tr>
+<td><code>libpango-1.0.so.0</code>, <code>libpangocairo-1.0.so.0</code>, <code>libpangoft2-1.0.so.0</code></td>
+<td>pango1.0 1.52.1+ds-1ubuntu0.24.04.1</td>
+<td>LGPL-2.0-or-later</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/pango1.0/1.52.1+ds-1ubuntu0.24.04.1">https://launchpad.net/ubuntu/+source/pango1.0/1.52.1+ds-1ubuntu0.24.04.1</a></td>
+</tr>
+<tr>
+<td><code>libpcre2-8.so.0</code></td>
+<td>pcre2 10.42-4ubuntu2</td>
+<td>BSD-3-Clause</td>
+<td>Copyright (c) 1997-2022 University of Cambridge</td>
+<td><a href="https://launchpad.net/ubuntu/+source/pcre2/10.42-4ubuntu2">https://launchpad.net/ubuntu/+source/pcre2/10.42-4ubuntu2</a></td>
+</tr>
+<tr>
+<td><code>libpixman-1.so.0</code></td>
+<td>pixman 0.42.2-1build1</td>
+<td>MIT</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/pixman/0.42.2-1build1">https://launchpad.net/ubuntu/+source/pixman/0.42.2-1build1</a></td>
+</tr>
+<tr>
+<td><code>libtiff.so.6</code></td>
+<td>tiff 4.5.1+git230720-4ubuntu2.7</td>
+<td>libtiff</td>
+<td>Copyright (c) 1988-1997 Sam Leffler</td>
+<td><a href="https://launchpad.net/ubuntu/+source/tiff/4.5.1+git230720-4ubuntu2.7">https://launchpad.net/ubuntu/+source/tiff/4.5.1+git230720-4ubuntu2.7</a></td>
+</tr>
+<tr>
+<td><code>libblkid.so.1</code>, <code>libmount.so.1</code></td>
+<td>util-linux 2.39.3-9ubuntu6.7</td>
+<td>LGPL-2.1-or-later</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/util-linux/2.39.3-9ubuntu6.7">https://launchpad.net/ubuntu/+source/util-linux/2.39.3-9ubuntu6.7</a></td>
+</tr>
+<tr>
+<td><code>liblzma.so.5</code></td>
+<td>xz-utils 5.6.1+really5.4.5-1ubuntu0.4</td>
+<td>public domain</td>
+<td>—</td>
+<td><a href="https://launchpad.net/ubuntu/+source/xz-utils/5.6.1+really5.4.5-1ubuntu0.4">https://launchpad.net/ubuntu/+source/xz-utils/5.6.1+really5.4.5-1ubuntu0.4</a></td>
+</tr>
+<tr>
+<td><code>libz.so.1</code></td>
+<td>zlib 1:1.3.dfsg-3.1ubuntu2.3</td>
+<td>Zlib</td>
+<td>Copyright (c) 1995-2013 Jean-loup Gailly and Mark Adler</td>
+<td><a href="https://launchpad.net/ubuntu/+source/zlib/1:1.3.dfsg-3.1ubuntu2.3">https://launchpad.net/ubuntu/+source/zlib/1:1.3.dfsg-3.1ubuntu2.3</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>libgcc_s</code> and <code>libstdc++</code> are under the GNU GPL v3.0 or later with the GCC Runtime Library Exception
+3.1. The exception is in <code>linux-copyright/gcc-14/</code>, and the GPL is in <a href="dot_libs/GPL-3.0-or-later.txt"><code>dot_libs/GPL-3.0-or-later.txt</code></a>.</p>
+<p><code>libheif</code> is under the LGPL v3.0 or later. The text of the LGPL v3.0 is in <a href="dot_libs/LGPL-3.0-only.txt"><code>dot_libs/LGPL-3.0-only.txt</code></a>;
+it is a set of additional permissions on the GPL v3.0, whose text is in <a href="dot_libs/GPL-3.0-or-later.txt"><code>dot_libs/GPL-3.0-or-later.txt</code></a>.</p>
+<p>The GPL parts of the libtool, libselinux, util-linux and xz-utils source packages cover tools that
+Plotdown does not ship. The shipped libraries are <code>libltdl</code> (LGPL v2 or later with a special
+exception, see <code>libltdl/ltdl.c</code> in the libtool source archive), <code>libselinux</code> (public domain),
+<code>libblkid</code> and <code>libmount</code> (LGPL-2.1-or-later) and <code>liblzma</code> (public domain).</p>
+<p>Where a library is offered under a choice, Plotdown uses cairo under LGPL-2.1-only, graphite2 under
+LGPL-2.1-or-later and zstd under BSD-3-Clause. FreeType is offered under a choice of the FreeType
+License (FTL) or the GNU GPL v2 or later; Plotdown uses it under the FTL, not the GPL. As the FTL
+requires:</p>
+<p>Portions of this software are copyright © 2023 The FreeType Project
+(<a href="https://www.freetype.org">https://www.freetype.org</a>). All rights reserved.</p>
+<p>This software is based in part on the work of the Independent JPEG Group.</p>
+<p>For the libraries under the GNU LGPL and the GCC runtime libraries, the Ubuntu source packages (the
+upstream source archive, the Ubuntu packaging and its patches) are available as described in &quot;Source
+code&quot; above.</p>
 <h3 id="eclipse-temurin-java-runtime">Eclipse Temurin (Java runtime)</h3>
 <ul>
-<li>Version: Temurin JDK 21.0.13.1+2 (21 LTS; the same pinned build on macOS and Windows)</li>
+<li>Version: Temurin JDK 21.0.13.1+2 (21 LTS; the same pinned build on macOS, Windows and Linux)</li>
 <li>License: GNU General Public License v2.0 with the Classpath Exception — see <a href="JRE-LICENSE.txt"><code>JRE-LICENSE.txt</code></a></li>
 <li>Copyright: (C) Oracle and/or its affiliates, and the OpenJDK contributors</li>
 <li>Source: <a href="https://github.com/adoptium/jdk21u">https://github.com/adoptium/jdk21u</a> (builds from <a href="https://adoptium.net/">https://adoptium.net/</a>; the binary is
@@ -564,7 +942,7 @@ v45.8.2)</li>
 <a href="dot_libs/LGPL-2.1-or-later.txt"><code>dot_libs/LGPL-2.1-or-later.txt</code></a></li>
 <li>Source: <a href="https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/9db86ce5b5b454dfc96c435f9f0723012980c37f">https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/9db86ce5b5b454dfc96c435f9f0723012980c37f</a></li>
 <li>Corresponding source: Chromium's copy and Electron's patches, available as described in &quot;Source code&quot; above</li>
-<li>Shipped as: <code>ffmpeg.dll</code> (Windows) and <code>libffmpeg.dylib</code> (macOS). When the application is packaged,
+<li>Shipped as: <code>ffmpeg.dll</code> (Windows), <code>libffmpeg.dylib</code> (macOS) and <code>libffmpeg.so</code> (Linux). When the application is packaged,
 this build replaces the FFmpeg library of the Electron runtime.</li>
 </ul>
 <h2 id="components-inside-npm-packages-under-their-own-license">Components inside npm packages under their own license</h2>
@@ -841,6 +1219,59 @@ and the source code location (<a href="https://github.com/kieler/elkjs">https://
         <li><a href="dot_libs/zstd.txt"><code>dot_libs/zstd.txt</code></a></li>
         <li><a href="feather-LICENSE.txt"><code>feather-LICENSE.txt</code></a></li>
         <li><a href="github-vscode-theme-LICENSE.txt"><code>github-vscode-theme-LICENSE.txt</code></a></li>
+        <li><a href="linux-copyright/brotli/libbrotli1.txt"><code>linux-copyright/brotli/libbrotli1.txt</code></a></li>
+        <li><a href="linux-copyright/bzip2/libbz2-1.0.txt"><code>linux-copyright/bzip2/libbz2-1.0.txt</code></a></li>
+        <li><a href="linux-copyright/cairo/libcairo-gobject2.txt"><code>linux-copyright/cairo/libcairo-gobject2.txt</code></a></li>
+        <li><a href="linux-copyright/cairo/libcairo2.txt"><code>linux-copyright/cairo/libcairo2.txt</code></a></li>
+        <li><a href="linux-copyright/expat/libexpat1.txt"><code>linux-copyright/expat/libexpat1.txt</code></a></li>
+        <li><a href="linux-copyright/fontconfig/libfontconfig1.txt"><code>linux-copyright/fontconfig/libfontconfig1.txt</code></a></li>
+        <li><a href="linux-copyright/freetype/libfreetype6.txt"><code>linux-copyright/freetype/libfreetype6.txt</code></a></li>
+        <li><a href="linux-copyright/fribidi/libfribidi0.txt"><code>linux-copyright/fribidi/libfribidi0.txt</code></a></li>
+        <li><a href="linux-copyright/gcc-14/libgcc-s1.txt"><code>linux-copyright/gcc-14/libgcc-s1.txt</code></a></li>
+        <li><a href="linux-copyright/gcc-14/libstdc++6.txt"><code>linux-copyright/gcc-14/libstdc++6.txt</code></a></li>
+        <li><a href="linux-copyright/gdk-pixbuf/libgdk-pixbuf-2.0-0.txt"><code>linux-copyright/gdk-pixbuf/libgdk-pixbuf-2.0-0.txt</code></a></li>
+        <li><a href="linux-copyright/glib2.0/libglib2.0-0t64.txt"><code>linux-copyright/glib2.0/libglib2.0-0t64.txt</code></a></li>
+        <li><a href="linux-copyright/graphite2/libgraphite2-3.txt"><code>linux-copyright/graphite2/libgraphite2-3.txt</code></a></li>
+        <li><a href="linux-copyright/gts/libgts-0.7-5t64.txt"><code>linux-copyright/gts/libgts-0.7-5t64.txt</code></a></li>
+        <li><a href="linux-copyright/harfbuzz/libharfbuzz0b.txt"><code>linux-copyright/harfbuzz/libharfbuzz0b.txt</code></a></li>
+        <li><a href="linux-copyright/icu/libicu74.txt"><code>linux-copyright/icu/libicu74.txt</code></a></li>
+        <li><a href="linux-copyright/lerc/liblerc4.txt"><code>linux-copyright/lerc/liblerc4.txt</code></a></li>
+        <li><a href="linux-copyright/libbsd/libbsd0.txt"><code>linux-copyright/libbsd/libbsd0.txt</code></a></li>
+        <li><a href="linux-copyright/libdatrie/libdatrie1.txt"><code>linux-copyright/libdatrie/libdatrie1.txt</code></a></li>
+        <li><a href="linux-copyright/libdeflate/libdeflate0.txt"><code>linux-copyright/libdeflate/libdeflate0.txt</code></a></li>
+        <li><a href="linux-copyright/libffi/libffi8.txt"><code>linux-copyright/libffi/libffi8.txt</code></a></li>
+        <li><a href="linux-copyright/libgd2/libgd3.txt"><code>linux-copyright/libgd2/libgd3.txt</code></a></li>
+        <li><a href="linux-copyright/libheif/libheif1.txt"><code>linux-copyright/libheif/libheif1.txt</code></a></li>
+        <li><a href="linux-copyright/libjpeg-turbo/libjpeg-turbo8.txt"><code>linux-copyright/libjpeg-turbo/libjpeg-turbo8.txt</code></a></li>
+        <li><a href="linux-copyright/libmd/libmd0.txt"><code>linux-copyright/libmd/libmd0.txt</code></a></li>
+        <li><a href="linux-copyright/libpng1.6/libpng16-16t64.txt"><code>linux-copyright/libpng1.6/libpng16-16t64.txt</code></a></li>
+        <li><a href="linux-copyright/librsvg/librsvg2-2.txt"><code>linux-copyright/librsvg/librsvg2-2.txt</code></a></li>
+        <li><a href="linux-copyright/libselinux/libselinux1.txt"><code>linux-copyright/libselinux/libselinux1.txt</code></a></li>
+        <li><a href="linux-copyright/libthai/libthai0.txt"><code>linux-copyright/libthai/libthai0.txt</code></a></li>
+        <li><a href="linux-copyright/libtool/libltdl7.txt"><code>linux-copyright/libtool/libltdl7.txt</code></a></li>
+        <li><a href="linux-copyright/libwebp/libsharpyuv0.txt"><code>linux-copyright/libwebp/libsharpyuv0.txt</code></a></li>
+        <li><a href="linux-copyright/libwebp/libwebp7.txt"><code>linux-copyright/libwebp/libwebp7.txt</code></a></li>
+        <li><a href="linux-copyright/libx11/libx11-6.txt"><code>linux-copyright/libx11/libx11-6.txt</code></a></li>
+        <li><a href="linux-copyright/libxau/libxau6.txt"><code>linux-copyright/libxau/libxau6.txt</code></a></li>
+        <li><a href="linux-copyright/libxcb/libxcb-render0.txt"><code>linux-copyright/libxcb/libxcb-render0.txt</code></a></li>
+        <li><a href="linux-copyright/libxcb/libxcb-shm0.txt"><code>linux-copyright/libxcb/libxcb-shm0.txt</code></a></li>
+        <li><a href="linux-copyright/libxcb/libxcb1.txt"><code>linux-copyright/libxcb/libxcb1.txt</code></a></li>
+        <li><a href="linux-copyright/libxdmcp/libxdmcp6.txt"><code>linux-copyright/libxdmcp/libxdmcp6.txt</code></a></li>
+        <li><a href="linux-copyright/libxext/libxext6.txt"><code>linux-copyright/libxext/libxext6.txt</code></a></li>
+        <li><a href="linux-copyright/libxml2/libxml2.txt"><code>linux-copyright/libxml2/libxml2.txt</code></a></li>
+        <li><a href="linux-copyright/libxpm/libxpm4.txt"><code>linux-copyright/libxpm/libxpm4.txt</code></a></li>
+        <li><a href="linux-copyright/libxrender/libxrender1.txt"><code>linux-copyright/libxrender/libxrender1.txt</code></a></li>
+        <li><a href="linux-copyright/libzstd/libzstd1.txt"><code>linux-copyright/libzstd/libzstd1.txt</code></a></li>
+        <li><a href="linux-copyright/pango1.0/libpango-1.0-0.txt"><code>linux-copyright/pango1.0/libpango-1.0-0.txt</code></a></li>
+        <li><a href="linux-copyright/pango1.0/libpangocairo-1.0-0.txt"><code>linux-copyright/pango1.0/libpangocairo-1.0-0.txt</code></a></li>
+        <li><a href="linux-copyright/pango1.0/libpangoft2-1.0-0.txt"><code>linux-copyright/pango1.0/libpangoft2-1.0-0.txt</code></a></li>
+        <li><a href="linux-copyright/pcre2/libpcre2-8-0.txt"><code>linux-copyright/pcre2/libpcre2-8-0.txt</code></a></li>
+        <li><a href="linux-copyright/pixman/libpixman-1-0.txt"><code>linux-copyright/pixman/libpixman-1-0.txt</code></a></li>
+        <li><a href="linux-copyright/tiff/libtiff6.txt"><code>linux-copyright/tiff/libtiff6.txt</code></a></li>
+        <li><a href="linux-copyright/util-linux/libblkid1.txt"><code>linux-copyright/util-linux/libblkid1.txt</code></a></li>
+        <li><a href="linux-copyright/util-linux/libmount1.txt"><code>linux-copyright/util-linux/libmount1.txt</code></a></li>
+        <li><a href="linux-copyright/xz-utils/liblzma5.txt"><code>linux-copyright/xz-utils/liblzma5.txt</code></a></li>
+        <li><a href="linux-copyright/zlib/zlib1g.txt"><code>linux-copyright/zlib/zlib1g.txt</code></a></li>
         <li><a href="lucide-LICENSE.txt"><code>lucide-LICENSE.txt</code></a></li>
         <li><a href="npm-texts/lazy-val.txt"><code>npm-texts/lazy-val.txt</code></a></li>
         <li><a href="octicons-LICENSE.txt"><code>octicons-LICENSE.txt</code></a></li>

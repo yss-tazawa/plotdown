@@ -32,6 +32,53 @@
     <article class="prose">
       <h1>Changelog</h1>
       <p>What changed in each version of Plotdown.</p>
+<h2 id="1-0-7">1.0.7 - 2026-12-29</h2>
+<h3>Added</h3>
+<ul>
+<li>In the Microsoft Store version, you can now open a Markdown file from a terminal by typing <code>plotdown</code> followed by the file name.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>The shortcut for Toggle Source is now <code>Ctrl+J</code> (<code>Cmd+J</code> on a Mac) instead of <code>Ctrl+/</code> (<code>Cmd+/</code>), which did not work on keyboard layouts that type <code>/</code> with Shift, such as German.</li>
+<li>A diagram wider than the text now extends into the right margin instead of scrolling inside its own box, and a diagram wider than the window scrolls together with the page.</li>
+<li>Open File (Open on a Mac) and Open Folder now start in your Documents folder instead of Downloads when you have not opened a file or a folder yet.</li>
+<li>The Outline in the sidebar now looks and works like the table of contents opened from the navigation buttons, and its headings can be collapsed.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>The table of contents opened from the navigation buttons now marks the collapsed heading when the heading you are reading is inside it, instead of marking nothing.</li>
+<li>Plotdown no longer misses a change that another app makes to an open file while Plotdown opens the file, after you move its tab to another window, after you rename the file in the Explorer, or after a Reload fails.</li>
+<li>If another app changes a file and then deletes it before you answer the reload question, closing its tab now asks you first.</li>
+<li>Text you type while Plotdown saves a file you are closing is now saved too, and a file that is renamed while Plotdown asks whether to save it is saved under its new name.</li>
+<li>Saving a file opened through a symbolic link now updates the linked file, and saving keeps the file's permissions and, on a Mac, its Finder tags, comments, and creation date.</li>
+<li>Files with very long names can now be saved, and on Windows, diagrams and images can be saved to the top folder of a drive.</li>
+<li>When you have no permission to save a file, the message now says so.</li>
+<li>Changing a setting no longer resets your settings when the disk is full, and changing two settings at almost the same time no longer loses one of them.</li>
+<li>Saving no longer removes text next to a reference link whose label is split over two lines, part of a line such as <code>[note](see [1])</code>, or the text after a <code>---</code> line that you type in front matter.</li>
+<li>Converting links in Save As no longer changes math or front matter.</li>
+<li>Renaming or moving an image now asks you first if another document uses it, even when its name contains spaces.</li>
+<li>Text you type is no longer lost when you switch modes right after you paste an image, while Plotdown switches to Source mode for the first time, or while another file is opening.</li>
+<li>A tab you move to a window that is asking you to save, or to a window that stopped working, is no longer lost, and a tab marked as unsaved because you kept your version stays unsaved in the other window.</li>
+<li>Paste as Plain Text now keeps all lines inside a code block, an HTML block, or front matter in Visual mode, and works at the end of a file with text copied from Windows apps in Source mode.</li>
+<li>Text copied from VS Code is now always pasted as a code block, and merged cells in a pasted table are split into separate cells, so resizing the table no longer repeats their text.</li>
+<li>Inserting a table of contents, an HTML block, a diagram, an alert, an image, a table, or a formula no longer breaks front matter, splits a code block, or removes the selected text.</li>
+<li>Turning a paragraph into a code block now keeps its images, formulas, and footnotes as text, and turning a nested list item into a task no longer changes its parent item.</li>
+<li>In code blocks, <code>Enter</code> at the end of a code block in a list now adds a line, <code>Shift+Down Arrow</code> selects from the last line, and <code>Tab</code> no longer indents a line twice when the first line is empty.</li>
+<li><code>Shift+Enter</code> in front matter or in the source of an HTML block no longer splits the block, and <code>Enter</code> at the end of inline code no longer makes the next paragraph inline code.</li>
+<li>In Source mode, quoting a code block that has empty lines, or putting a code block inside another, no longer breaks it.</li>
+<li>Canceling Link to URL… now restores the text and the links it covered, a link over several paragraphs now gets its URL, and if a file is reloaded while you edit a link or a formula, OK no longer changes a different one.</li>
+<li>Editing the source of an HTML block no longer turns its reference links and footnotes into plain text, and clicking a link in an SVG image in an HTML block now opens it in your browser.</li>
+<li>Find now finds text with backslashes such as <code>\neq</code> in Source mode, and words on two lines of the same paragraph in Visual mode and the preview. Regular expressions no longer break emoji when you replace them, and some patterns no longer freeze the window.</li>
+<li>Replace All now works when hidden front matter also has the text, and Replace no longer gets stuck on the title of a <code>&lt;details&gt;</code> block.</li>
+<li>On Windows, shortcuts such as <code>Ctrl+S</code> now work with Cyrillic and Greek keyboard layouts, keys you press in the menu bar no longer also act on the find bar or the Explorer, and a maximized window that you minimize before quitting is maximized again at the next start.</li>
+<li>On a Mac, closed files no longer come back after you open a file from Finder with no window open and then restart, dialogs open on the same display as the document window, a link to a program without an extension asks you before opening it, and the sidebar search treats <code>\</code> as part of a file name.</li>
+<li>The pop-out editor no longer opens off the screen after you disconnect a display.</li>
+<li>The line you were reading now stays in place when images load after you scroll, when you rename a diagram file, or when you resize the window while another tab is shown, and the Outline now follows headings inside a list or an HTML block.</li>
+<li>In the Explorer, clicking several files now always shows the last one you clicked, Expand All no longer empties a folder that cannot be read, and a folder that changed while the sidebar was closed no longer shows an old list of files.</li>
+<li>An image whose name contains <code>&amp;</code> now appears in the preview in 2-Panel mode, a link or an image written as <code>file:notes.md</code> or <code>file:/Users/me/notes.md</code> now opens or appears, and the color swatch also appears for the theme colors in a <code>%%{init: …}%%</code> line of a Mermaid diagram.</li>
+<li>The Drop to open message now stays while you drag a file over the window and no longer appears when you drag text, PlantUML Server settings you save while the server is starting apply right away, and if a window stops working while Plotdown is quitting and you cancel quitting, Plotdown asks again whether to reload it.</li>
+<li>About Plotdown and Third-Party Licenses now name the correct license for Graphviz, the Eclipse Public License 2.0, instead of 1.0.</li>
+</ul>
 <h2 id="1-0-6">1.0.6 - 2026-12-27</h2>
 <h3>Added</h3>
 <ul>
