@@ -38,8 +38,8 @@ these licenses.</p>
 <p>Some of the components below are licensed under terms that require their source code to be made
 available. Each section below names the component, its version and its license.</p>
 <ul>
-<li>Graphviz, under the Eclipse Public License 1.0, both the build that ships with Plotdown and the
-build inside the PlantUML jar (see &quot;Graphviz&quot; and &quot;Graphviz inside the PlantUML jar&quot;).</li>
+<li>Graphviz, under the Eclipse Public License: version 2.0 for the build that ships with Plotdown, and
+version 1.0 for the build inside the PlantUML jar (see &quot;Graphviz&quot; and &quot;Graphviz inside the PlantUML jar&quot;).</li>
 <li>The libraries used by Graphviz that are licensed under the GNU Lesser General Public License
 (LGPL) (see &quot;Graphviz (macOS) bundled libraries&quot; and &quot;Graphviz (Windows) bundled DLLs&quot;).</li>
 <li>FFmpeg, under the LGPL, which ships inside Electron (see &quot;FFmpeg&quot;).</li>
@@ -82,7 +82,9 @@ their notices ship inside the jar under <code>META-INF/</code>.</li>
 PlantUML jar; its source code is available at
 <a href="https://www2.graphviz.org/Packages/stable/portable_source/graphviz-2.44.1.tar.gz">https://www2.graphviz.org/Packages/stable/portable_source/graphviz-2.44.1.tar.gz</a>
 (tag: <a href="https://gitlab.com/graphviz/graphviz/-/tree/2.44.1">https://gitlab.com/graphviz/graphviz/-/tree/2.44.1</a>). It is distributed under the Eclipse
-Public License 1.0 (see <a href="Graphviz-LICENSE.txt"><code>Graphviz-LICENSE.txt</code></a>; the terms in &quot;Graphviz&quot; below apply to it as well).</p>
+Public License 1.0 (see <a href="Graphviz-2.44.1-LICENSE.txt"><code>Graphviz-2.44.1-LICENSE.txt</code></a>), not under the Plotdown license terms. The
+statements about warranties, liability, differing provisions and source code in &quot;Graphviz&quot; below apply
+to it as well.</p>
 <h4 id="graphics-inside-the-plantuml-jar-that-require-attribution">Graphics inside the PlantUML jar that require attribution</h4>
 <ul>
 <li>Emoji graphics (<code>net/sourceforge/plantuml/emoji/</code> in the PlantUML jar): Twemoji v14.0.2, Copyright
@@ -113,7 +115,7 @@ jar.</li>
 <h3 id="graphviz">Graphviz</h3>
 <ul>
 <li>Version: 16.1.2 (the same pinned version on macOS and Windows)</li>
-<li>License: Eclipse Public License 1.0 (EPL-1.0) — see <a href="Graphviz-LICENSE.txt"><code>Graphviz-LICENSE.txt</code></a></li>
+<li>License: Eclipse Public License 2.0 (EPL-2.0) — see <a href="Graphviz-LICENSE.txt"><code>Graphviz-LICENSE.txt</code></a></li>
 <li>Copyright: (C) AT&amp;T Corp. and the Graphviz contributors</li>
 <li>Source: <a href="https://gitlab.com/graphviz/graphviz">https://gitlab.com/graphviz/graphviz</a> (source archive for both platforms
 <a href="https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/graphviz-16.1.2.tar.xz"><code>https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/16.1.2/graphviz-16.1.2.tar.xz</code></a>; the Windows binaries come from
@@ -128,7 +130,7 @@ jar.</li>
 <p>On macOS <code>dot</code> is the build that Homebrew makes from that source archive with its <code>graphviz</code>
 formula (<code>dot -V</code> reports <strong>graphviz 16.1.2</strong>); on Windows it is the official portable build of
 the same version.</p>
-<p>Graphviz is distributed under the Eclipse Public License 1.0 (see <a href="Graphviz-LICENSE.txt"><code>Graphviz-LICENSE.txt</code></a>), not under
+<p>Graphviz is distributed under the Eclipse Public License 2.0 (see <a href="Graphviz-LICENSE.txt"><code>Graphviz-LICENSE.txt</code></a>), not under
 the Plotdown license terms. It is provided on an &quot;AS IS&quot; basis, without warranties or conditions of
 any kind, either express or implied, including warranties or conditions of title, non-infringement,
 merchantability and fitness for a particular purpose; these are disclaimed on behalf of all
@@ -251,7 +253,7 @@ formula each was built from and the patches that formula applies are available a
 <tr>
 <td><code>libcdt.6.dylib</code>, <code>libcgraph.10.dylib</code>, <code>libgvc.7.dylib</code>, <code>libgvplugin_core.8.dylib</code>, <code>libgvplugin_dot_layout.8.dylib</code>, <code>libgvplugin_gd.8.dylib</code>, <code>libgvplugin_kitty.8.dylib</code>, <code>libgvplugin_neato_layout.8.dylib</code>, <code>libgvplugin_pango.8.dylib</code>, <code>libgvplugin_quartz.8.dylib</code>, <code>libgvplugin_rsvg.8.dylib</code>, <code>libgvplugin_vt.8.dylib</code>, <code>libgvplugin_webp.8.dylib</code>, <code>libpathplan.4.dylib</code>, <code>libxdot.5.dylib</code></td>
 <td>graphviz 16.1.2</td>
-<td>EPL-1.0</td>
+<td>EPL-2.0</td>
 <td>—</td>
 <td><a href="https://graphviz.org/">https://graphviz.org/</a></td>
 </tr>
@@ -418,6 +420,8 @@ formula each was built from and the patches that formula applies are available a
 </tr>
 </tbody>
 </table></div>
+<p>Homebrew's <code>graphviz</code> formula declares EPL-1.0. The source archive of 16.1.2 is under the EPL-2.0 (its
+<code>COPYING</code> file and the headers of its source files), so the table gives that license.</p>
 <p>Homebrew's <code>libtool</code> formula declares GPL-2.0-or-later, the license of the libtool tools. The only part of it that ships,
 libltdl (<code>libltdl.7.dylib</code>), is under the LGPL v2.1 or later with a special exception (see
 <code>libltdl/ltdl.c</code> and <code>libltdl/COPYING.LIB</code> in the libtool 2.6.2 source archive), so the table
@@ -793,6 +797,7 @@ and the source code location (<a href="https://github.com/kieler/elkjs">https://
       <ul class="file-list">
         <li><a href="EMBEDDED-COMPONENTS.csv"><code>EMBEDDED-COMPONENTS.csv</code></a></li>
         <li><a href="EMBEDDED-LICENSES.txt"><code>EMBEDDED-LICENSES.txt</code></a></li>
+        <li><a href="Graphviz-2.44.1-LICENSE.txt"><code>Graphviz-2.44.1-LICENSE.txt</code></a></li>
         <li><a href="Graphviz-LICENSE.txt"><code>Graphviz-LICENSE.txt</code></a></li>
         <li><a href="JRE-LICENSE.txt"><code>JRE-LICENSE.txt</code></a></li>
         <li><a href="KaTeX-Fonts-OFL.txt"><code>KaTeX-Fonts-OFL.txt</code></a></li>
