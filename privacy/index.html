@@ -31,13 +31,14 @@
 <main class="wrap doc">
     <article class="prose">
 <h1 id="plotdown-privacy-policy">Plotdown Privacy Policy</h1>
-<p>Last updated: December 3, 2026</p>
+<p>Last updated: December 29, 2026</p>
 <p>This policy explains what information Plotdown (the &quot;Software&quot;) and JS Software Studio (&quot;we&quot;, &quot;us&quot;) handle, and why. It applies to the alpha version of Plotdown.</p>
 <h2 id="the-short-version">The short version</h2>
 <ul>
 <li>Your documents stay on your device. The Software never sends them to us.</li>
 <li>There are no accounts, no analytics, no advertising and no tracking.</li>
 <li>The Software connects to our server to check its license. That request contains no information about you, but our server necessarily sees your IP address.</li>
+<li>On Linux, your system's package manager checks our repository for updates, whether or not the Software is running.</li>
 <li>If you email us for support, we receive what you choose to send.</li>
 </ul>
 <h2 id="1-information-the-software-sends">1. Information the Software sends</h2>
@@ -51,14 +52,16 @@
 <p>It does not contain your name, email address, device identifiers, file names or document contents. Like any internet request, it also reveals your IP address and standard technical information (such as the HTTP user agent) to our server and to our hosting provider, Cloudflare. We use this only to answer the request and to protect the server from abuse. We do not use it to identify you, and we do not keep our own records of IP addresses. Cloudflare may keep short-term logs for security and operations under its own privacy policy (<a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a>).</p>
 <h3 id="update-check">Update check</h3>
 <p>The Microsoft Store version of the Software receives updates through the Microsoft Store. Microsoft's handling of that information is governed by the Microsoft Privacy Statement.</p>
-<p>Versions downloaded from plotdown.app check for updates by sending their version number and their license certificate to our server at plotdown.app, and download updates from GitHub. The download request carries the same certificate. During the alpha, the license certificate contains no information about you. GitHub handles the download under its own privacy statement.</p>
-<p>The Software asks your permission before it checks for updates automatically, and you can turn automatic checks off in the Software.</p>
+<p>On Windows and macOS, versions downloaded from plotdown.app check for updates by sending their version number and their license certificate to our server at plotdown.app, and download updates from GitHub. The download request carries the same certificate. During the alpha, the license certificate contains no information about you. GitHub handles the download under its own privacy statement.</p>
+<p>The Software asks your permission before it checks for updates automatically, and you can turn automatic checks off in the Software. On Linux, the Software has no update check of its own; see &quot;Updates on Linux&quot; below.</p>
+<h3 id="updates-on-linux">Updates on Linux</h3>
+<p>On Linux, updates are handled by your system's package manager (apt), not by the Software. Installing the Software adds our repository, apt.plotdown.app, to your system, unless you choose not to add it. Whenever your system checks for or downloads updates, whether or not the Software is running, apt connects to that address. This reveals your IP address and standard technical information (such as the apt version) to our hosting provider, Cloudflare. These requests do not contain your license certificate or your documents, and we do not keep our own records of IP addresses. The checks continue, even after you remove the Software, until you remove the repository; to do so, see <a href="/linux/">https://plotdown.app/linux</a>.</p>
 <h3 id="content-your-documents-point-to">Content your documents point to</h3>
 <p>When a document contains an image, video, embedded page or other resource stored on the internet (for example, an image link that starts with <code>http://</code> or <code>https://</code>), the Software loads it from that address, just as a web browser would. The site that hosts it can see your IP address and that the resource was requested. We do not receive this information.</p>
 <h3 id="plantuml-server-you-set-up">PlantUML server you set up</h3>
 <p>By default, PlantUML diagrams are drawn by a PlantUML server built into the Software and running only on your device. If you choose to use an external PlantUML server in the settings, the source text of your diagrams is sent to the server you enter. That server is operated by whoever runs it, not by us.</p>
 <h3 id="spell-checking">Spell checking</h3>
-<p>Spell checking is off by default. If you turn it on, the Software on Windows downloads a spelling dictionary from Google's servers the first time, as Chromium-based apps do. The request asks only for the dictionary file for a language; it does not contain your documents. Google can see your IP address and processes the request under its own privacy policy. On macOS, the spell checker built into macOS is used and nothing is downloaded.</p>
+<p>Spell checking is off by default. If you turn it on, the Software on Windows and Linux downloads a spelling dictionary from Google's servers the first time, as Chromium-based apps do. The request asks only for the dictionary file for a language; it does not contain your documents. Google can see your IP address and processes the request under its own privacy policy. On macOS, the spell checker built into macOS is used and nothing is downloaded.</p>
 <h3 id="links-you-open">Links you open</h3>
 <p>When you click a link in a document, it opens in your web browser or other default app. What happens after that is governed by that app and the site you visit.</p>
 <h2 id="2-information-you-send-us">2. Information you send us</h2>
@@ -66,7 +69,7 @@
 <p>The Software's <strong>Contact Developer</strong> feature helps you write such an email. It never sends anything by itself: it prepares a diagnostic file on your desktop and opens your own email app, and you decide whether to attach the file and send the email. The diagnostic file contains the Software's logs, your settings, recent crash reports of the Software (on macOS), a summary of open windows, technical information about your device (operating system, display, memory, graphics) and the description you typed. It does not include the contents of your documents. However, the logs, the window summary and your settings can contain file names, folder paths and the address of an external PlantUML server if you set one up. You can review the contents and remove anything before sending.</p>
 <p>We use this information only to answer you and to fix problems in the Software. We keep it only as long as needed for that, and you can ask us to delete it at any time. Our email is handled by our email providers (Cloudflare Email Routing and Google Gmail), which process it under their own privacy policies.</p>
 <h2 id="3-information-stored-on-your-device">3. Information stored on your device</h2>
-<p>The Software stores its settings, the list of windows and tabs to restore, update-check preferences, license records and logs on your device. This information stays on your device; we cannot see it. Uninstalling the Microsoft Store version of the Software normally removes it, except files you saved elsewhere, such as diagnostic files on your desktop.</p>
+<p>The Software stores its settings, the list of windows and tabs to restore, update-check preferences, license records and logs on your device. This information stays on your device; we cannot see it. Uninstalling the Microsoft Store version of the Software normally removes it, except files you saved elsewhere, such as diagnostic files on your desktop. On Linux, removing the package does not delete this information; it stays in your home folder until you delete it.</p>
 <h2 id="4-sharing">4. Sharing</h2>
 <p>We do not sell or rent personal information, and we do not share it with anyone except the service providers named in this policy (Cloudflare, Google, GitHub and Microsoft), when required by law, or to protect our rights or the safety of others.</p>
 <p>These providers may process information in countries other than the one where you live, including Japan and the United States.</p>
@@ -76,7 +79,7 @@
 <p>The Software is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
 <h2 id="7-your-choices-and-rights">7. Your choices and rights</h2>
 <ul>
-<li>You can turn off automatic update checks in the Software.</li>
+<li>You can turn off automatic update checks in the Software. On Linux, see &quot;Updates on Linux&quot; above.</li>
 <li>You can use the built-in PlantUML server instead of an external one.</li>
 <li>You can ask us what personal information we hold about you (in practice, only support emails), and ask us to correct or delete it, by writing to support@plotdown.app.</li>
 </ul>
@@ -105,6 +108,7 @@ Email: <a href="mailto:support@plotdown.app">support@plotdown.app</a></p>
     </nav>
     <p>© 2026 JS Software Studio</p>
     <p>Microsoft, Windows and Microsoft Store are trademarks of the Microsoft group of companies.</p>
+    <p>Linux is the registered trademark of Linus Torvalds in the U.S. and other countries. Ubuntu is a registered trademark of Canonical Ltd.</p>
   </div>
 </footer>
 </body>
